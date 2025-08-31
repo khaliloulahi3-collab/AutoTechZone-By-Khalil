@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTechzone - Vente en ligne de produits informatiques et véhicules au Sénégal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF7900',
+                        secondary: '#1E3A8A',
+                        accent: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .product-card:hover, .similar-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .payment-methods img {
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+        .payment-methods img:hover {
+            filter: grayscale(0%);
+        }
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 60px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+        .product-whatsapp {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: #25D366;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .product-whatsapp:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+        .service-whatsapp {
+            background-color: #25D366;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+        }
+        .service-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        .admin-login {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .admin-login.active {
+            display: flex;
+        }
+        .login-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .login-header h2 {
+            color: #1E3A8A;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .login-header p {
+            color: #6B7280;
+            margin-top: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            font-weight: 500;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 5px;
+            font-size: 0.875rem;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #FF7900;
+            box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.1);
+        }
+        .btn-login {
+            width: 100%;
+            background-color: #FF7900;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-login:hover {
+            background-color: #E66A00;
+        }
+        .close-login {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            color: #6B7280;
+            cursor: pointer;
+        }
+        .close-login:hover {
+            color: #EF4444;
+        }
+        .error-message {
+            color: #EF4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 20;
+        }
+        .btn-action {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        .btn-edit {
+            background-color: #3B82F6;
+            color: white;
+        }
+        .btn-edit:hover {
+            background-color: #2563EB;
+            transform: scale(1.1);
+        }
+        .btn-delete {
+            background-color: #EF4444;
+            color: white;
+        }
+        .btn-delete:hover {
+            background-color: #DC2626;
+            transform: scale(1.1);
+        }
+        .btn-image {
+            background-color: #10B981;
+            color: white;
+        }
+        .btn-image:hover {
+            background-color: #059669;
+            transform: scale(1.1);
+        }
+        .hidden {
+            display: none;
+        }
+        .admin-panel {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #F3F4F6;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+        }
+        .admin-panel h3 {
+            color: #1E3A8A;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .image-upload {
+            margin-top: 1rem;
+            padding: 1rem;
+            border: 2px dashed #D1D5DB;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .image-upload:hover {
+            border-color: #FF7900;
+        }
+        .image-upload input {
+            display: none;
+        }
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .image-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .image-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background-color: #EF4444;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .similar-products {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #F9FAFB;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+        }
+        .similar-products h3 {
+            color: #1E3A8A;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+        .similar-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .similar-product-card {
+            position: relative;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .similar-product-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .similar-product-info {
+            padding: 0.75rem;
+        }
+        .similar-product-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1F2937;
+            margin-bottom: 0.25rem;
+        }
+        .similar-product-price {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #FF7900;
+        }
+        .similar-product-actions {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 10;
+        }
+        .btn-similar-action {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        .btn-similar-edit {
+            background-color: #3B82F6;
+            color: white;
+        }
+        .btn-similar-edit:hover {
+            background-color: #2563EB;
+            transform: scale(1.1);
+        }
+        .btn-similar-delete {
+            background-color: #EF4444;
+            color: white;
+        }
+        .btn-similar-delete:hover {
+            background-color: #DC2626;
+            transform: scale(1.1);
+        }
+        .btn-similar-image {
+            background-color: #10B981;
+            color: white;
+        }
+        .btn-similar-image:hover {
+            background-color: #059669;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Top Bar -->
+    <div class="bg-secondary text-white py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center text-sm">
+            <div class="flex space-x-4">
+                <span><i class="fas fa-phone-alt mr-1"></i> +221 77 384 18 17</span>
+                <span><i class="fas fa-phone-alt mr-1"></i> +221 76 858 33 33</span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="mailto:khaliloulahi3@gmail.com" class="hover:text-primary"><i class="fas fa-envelope mr-1"></i> khaliloulahi3@gmail.com</a>
+                <span><i class="fas fa-map-marker-alt mr-1"></i> Dakar-Yoff</span>
+            </div>
+        </div>
+    </div>
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-secondary">
+                        <span class="text-primary">Auto</span>Tech<span class="text-accent">zone</span>
+                    </a>
+                </div>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-800 hover:text-primary font-medium">Accueil</a>
+                    <a href="produits.html" class="text-gray-800 hover:text-primary font-medium">Produits</a>
+                    <a href="vehicules.html" class="text-gray-800 hover:text-primary font-medium">Véhicules</a>
+                    <a href="services.html" class="text-gray-800 hover:text-primary font-medium">Services</a>
+                    <a href="#about" class="text-gray-800 hover:text-primary font-medium">À propos</a>
+                    <a href="#contact" class="text-gray-800 hover:text-primary font-medium">Contact</a>
+                    <a href="#" class="text-gray-800 hover:text-primary font-medium" id="admin-link">Admin</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="px-2 pt-2 pb-4 space-y-1">
+                    <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">Accueil</a>
+                    <a href="#products" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">Produits</a>
+                    <a href="#vehicles" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">Véhicules</a>
+                    <a href="vehicules.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">Tous les véhicules</a>
+                    <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">Services</a>
+                    <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">À propos</a>
+                    <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary">Contact</a>
+                    <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-white hover:bg-primary" id="admin-link-mobile">Admin</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Votre partenaire technologique au Sénégal</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Produits informatiques, véhicules et pièces détachées à des prix compétitifs en FCFA avec livraison dans tout le Sénégal</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#products" class="bg-primary hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Voir nos produits</a>
+                <a href="#vehicles" class="bg-white hover:bg-gray-100 text-secondary font-bold py-3 px-6 rounded-lg transition duration-300">Découvrir nos véhicules</a>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-lg bg-gray-50 hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Livraison rapide</h3>
+                    <p class="text-gray-600">Livraison à Dakar et dans toutes les régions du Sénégal dans les plus brefs délais.</p>
+                </div>
+                <div class="text-center p-6 rounded-lg bg-gray-50 hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Paiement sécurisé</h3>
+                    <p class="text-gray-600">Payez facilement par Mobile Money (Orange Money, Wave) ou par carte Mastercard.</p>
+                </div>
+                <div class="text-center p-6 rounded-lg bg-gray-50 hover:shadow-lg transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Support client</h3>
+                    <p class="text-gray-600">Notre équipe est disponible pour répondre à toutes vos questions et besoins.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Categories Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Nos Catégories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="produits.html?category=informatique" class="category-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="p-6 text-center">
+                        <div class="text-primary text-4xl mb-4">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Informatique</h3>
+                        <p class="text-gray-600 text-sm">Ordinateurs, accessoires et logiciels</p>
+                    </div>
+                </a>
+                <a href="produits.html?category=telephonie" class="category-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="p-6 text-center">
+                        <div class="text-primary text-4xl mb-4">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Téléphonie</h3>
+                        <p class="text-gray-600 text-sm">Smartphones, tablettes et accessoires</p>
+                    </div>
+                </a>
+                <a href="vehicules.html" class="category-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="p-6 text-center">
+                        <div class="text-primary text-4xl mb-4">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Véhicules</h3>
+                        <p class="text-gray-600 text-sm">Vente et location de véhicules</p>
+                    </div>
+                </a>
+                <a href="produits.html?category=pieces" class="category-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="p-6 text-center">
+                        <div class="text-primary text-4xl mb-4">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Pièces détachées</h3>
+                        <p class="text-gray-600 text-sm">Pièces automobiles et accessoires</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Nos Produits Informatiques</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-product-id="1">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Laptop HP" class="w-full h-48 object-cover product-image">
+                        <span class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded">Nouveau</span>
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20le%20Laptop%20HP%20EliteBook" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Laptop HP EliteBook</h3>
+                        <p class="text-gray-600 text-sm mb-2">Core i7, 16GB RAM, 512GB SSD</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">850,000 FCFA</span>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Products -->
+                    <div class="similar-products">
+                        <h3>Produits similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Product 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1626&q=80" alt="MacBook Pro" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">MacBook Pro M1</div>
+                                    <div class="similar-product-price">1,200,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Product 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Samsung Galaxy S23" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Samsung Galaxy S23</div>
+                                    <div class="similar-product-price">650,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-product-id="2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1626&q=80" alt="MacBook Pro" class="w-full h-48 object-cover product-image">
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20le%20MacBook%20Pro%20M1" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">MacBook Pro M1</h3>
+                        <p class="text-gray-600 text-sm mb-2">8GB RAM, 256GB SSD, 13" Retina</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">1,200,000 FCFA</span>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Products -->
+                    <div class="similar-products">
+                        <h3>Produits similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Product 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Laptop HP" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Laptop HP EliteBook</div>
+                                    <div class="similar-product-price">850,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Product 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Imprimante HP" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Imprimante HP LaserJet</div>
+                                    <div class="similar-product-price">320,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-product-id="3">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Samsung Galaxy S23" class="w-full h-48 object-cover product-image">
+                        <span class="absolute top-2 right-2 bg-accent text-white text-xs font-bold px-2 py-1 rounded">Promo</span>
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20le%20Samsung%20Galaxy%20S23" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Samsung Galaxy S23</h3>
+                        <p class="text-gray-600 text-sm mb-2">128GB, 8GB RAM, 50MP Camera</p>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="font-bold text-primary">650,000 FCFA</span>
+                                <span class="text-gray-400 text-sm line-through ml-2">700,000 FCFA</span>
+                            </div>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Products -->
+                    <div class="similar-products">
+                        <h3>Produits similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Product 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Imprimante HP" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Imprimante HP LaserJet</div>
+                                    <div class="similar-product-price">320,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Product 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80" alt="Laptop HP" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Laptop HP EliteBook</div>
+                                    <div class="similar-product-price">850,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-product-id="4">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="Imprimante HP" class="w-full h-48 object-cover product-image">
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20l'Imprimante%20HP%20LaserJet" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Imprimante HP LaserJet</h3>
+                        <p class="text-gray-600 text-sm mb-2">Multifonction, WiFi, Impression recto-verso</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">320,000 FCFA</span>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Products -->
+                    <div class="similar-products">
+                        <h3>Produits similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Product 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Samsung Galaxy S23" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Samsung Galaxy S23</div>
+                                    <div class="similar-product-price">650,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Product 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1626&q=80" alt="MacBook Pro" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">MacBook Pro M1</div>
+                                    <div class="similar-product-price">1,200,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="produits.html" class="inline-block bg-secondary hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    Voir tous les produits <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Vehicles Section -->
+    <section id="vehicles" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Nos Véhicules</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Vehicle 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-vehicle-id="1">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Toyota RAV4" class="w-full h-48 object-cover product-image">
+                        <span class="absolute top-2 right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded">Disponible</span>
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20la%20Toyota%20RAV4%202021" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Toyota RAV4 2021</h3>
+                        <p class="text-gray-600 text-sm mb-2">4x4, Automatique, 25,000 km</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">12,500,000 FCFA</span>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-info-circle"></i> Détails
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Vehicles -->
+                    <div class="similar-products">
+                        <h3>Véhicules similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Vehicle 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mercedes-Benz" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Mercedes-Benz Classe C</div>
+                                    <div class="similar-product-price">25,000 FCFA/jour</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Vehicle 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1625&q=80" alt="Toyota Hilux" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Toyota Hilux 2018</div>
+                                    <div class="similar-product-price">9,800,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vehicle 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-vehicle-id="2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mercedes-Benz" class="w-full h-48 object-cover product-image">
+                        <span class="absolute top-2 right-2 bg-accent text-white text-xs font-bold px-2 py-1 rounded">Location</span>
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20réserver%20la%20Mercedes-Benz%20Classe%20C" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Mercedes-Benz Classe C</h3>
+                        <p class="text-gray-600 text-sm mb-2">2020, Diesel, 30,000 km</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">25,000 FCFA/jour</span>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-calendar-alt"></i> Réserver
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Vehicles -->
+                    <div class="similar-products">
+                        <h3>Véhicules similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Vehicle 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Toyota RAV4" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Toyota RAV4 2021</div>
+                                    <div class="similar-product-price">12,500,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Vehicle 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1625&q=80" alt="Toyota Hilux" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Toyota Hilux 2018</div>
+                                    <div class="similar-product-price">9,800,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Vehicle 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 relative" data-vehicle-id="3">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1625&q=80" alt="Toyota Hilux" class="w-full h-48 object-cover product-image">
+                        <div class="product-actions">
+                            <button class="btn-action btn-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action btn-image" title="Changer image"><i class="fas fa-image"></i></button>
+                            <button class="btn-action btn-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20la%20Toyota%20Hilux%202018" class="product-whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Toyota Hilux 2018</h3>
+                        <p class="text-gray-600 text-sm mb-2">4x4, Diesel, 75,000 km</p>
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-primary">9,800,000 FCFA</span>
+                            <button class="bg-primary hover:bg-orange-600 text-white text-sm font-bold py-2 px-3 rounded transition duration-300">
+                                <i class="fas fa-info-circle"></i> Détails
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Similar Vehicles -->
+                    <div class="similar-products">
+                        <h3>Véhicules similaires</h3>
+                        <div class="similar-products-grid">
+                            <!-- Similar Vehicle 1 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Toyota RAV4" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Toyota RAV4 2021</div>
+                                    <div class="similar-product-price">12,500,000 FCFA</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <!-- Similar Vehicle 2 -->
+                            <div class="similar-product-card relative">
+                                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mercedes-Benz" class="similar-product-image">
+                                <div class="similar-product-info">
+                                    <div class="similar-product-name">Mercedes-Benz Classe C</div>
+                                    <div class="similar-product-price">25,000 FCFA/jour</div>
+                                </div>
+                                <div class="similar-product-actions">
+                                    <button class="btn-similar-action btn-similar-edit" title="Modifier"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-similar-action btn-similar-image" title="Changer image"><i class="fas fa-image"></i></button>
+                                    <button class="btn-similar-action btn-similar-delete" title="Supprimer"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="vehicules.html" class="inline-block bg-secondary hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                    Voir tous les véhicules <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Nos Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Réparation Informatique</h3>
+                    <p class="text-gray-600">Service de réparation professionnel pour tous vos appareils informatiques avec des techniciens qualifiés.</p>
+                    <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20un%20rendez-vous%20pour%20la%20réparation%20informatique" class="service-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Contacter par WhatsApp
+                    </a>
+                </div>
+                <div class="service-card bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Service Après-Vente Auto</h3>
+                    <p class="text-gray-600">Maintenance et réparation de véhicules avec des pièces détachées de qualité et garanties.</p>
+                    <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20un%20rendez-vous%20pour%20le%20service%20après-vente%20automobile" class="service-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Contacter par WhatsApp
+                    </a>
+                </div>
+                <div class="service-card bg-gray-50 p-6 rounded-lg shadow-sm hover:shadow-md transition duration-300">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Livraison à Domicile</h3>
+                    <p class="text-gray-600">Livraison rapide et sécurisée de vos commandes partout à Dakar et dans les régions du Sénégal.</p>
+                    <a href="https://wa.me/221773841817?text=Bonjour,%20je%20souhaite%20plus%20d'informations%20sur%20la%20livraison%20à%20domicile" class="service-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Contacter par WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Payment Methods -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-center mb-8">Modes de Paiement Acceptés</h2>
+            <div class="payment-methods flex flex-wrap justify-center gap-6 md:gap-10">
+                <img src="https://www.bing.com/ck/a?!&&p=dd39cd3c4145a09cee3a481f229530b0d290801f7d5e4ac4bb242212ecf5973eJmltdHM9MTc1NjUxMjAwMA&ptn=3&ver=2&hsh=4&fclid=217f3efc-0b81-6fdc-3e0f-28ad0a416eb5&u=a1L2ltYWdlcy9zZWFyY2g_cT1sb2dvK29yYW5nZSttb25leStzJWMzJWE5biVjMyVhOWdhbCZpZD0wOTRFNkI0MjhBREFEOUNEMUY4QkY3NThFOEU0RUVGNzY3OUUyMkNBJkZPUk09SUFDRklS&ntb=1" alt="Orange Money Sénégal" class="h-12">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Wave_Senegal_logo.png/1200px-Wave_Senegal_logo.png" alt="Wave Sénégal" class="h-12">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" class="h-12">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Visa_2021.svg/1200px-Visa_2021.svg.png" alt="Visa" class="h-12">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Cash-app-logo-1.png/1200px-Cash-app-logo-1.png" alt="Espèces" class="h-12">
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="À propos de AutoTechzone" class="rounded-lg shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6">À propos de AutoTechzone</h2>
+                    <p class="text-gray-600 mb-4">AutoTechzone est une entreprise sénégalaise spécialisée dans la vente de produits informatiques, de véhicules et de pièces détachées. Fondée à Dakar, nous nous engageons à fournir des produits de qualité à des prix compétitifs en FCFA.</p>
+                    <p class="text-gray-600 mb-4">Notre mission est de rendre la technologie et la mobilité accessibles à tous les Sénégalais, avec un service client exceptionnel et des solutions de paiement adaptées à nos clients.</p>
+                    <p class="text-gray-600">Avec notre équipe jeune et dynamique, nous nous efforçons d'être le partenaire de confiance pour tous vos besoins technologiques et automobiles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Témoignages de nos clients</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"J'ai acheté un ordinateur portable chez AutoTechzone et je suis très satisfait. Le produit est de qualité et la livraison a été rapide."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 mr-3 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Mamadou Ndiaye</h4>
+                            <p class="text-gray-500 text-sm">Dakar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Service client exceptionnel! J'ai loué une voiture pour une semaine et tout s'est parfaitement déroulé. Je recommande vivement."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 mr-3 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Aminata Diop</h4>
+                            <p class="text-gray-500 text-sm">Thiès</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 text-xl">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">"Paiement par Wave très pratique et livraison express à Saint-Louis. Je suis impressionné par la qualité du service."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 mr-3 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Abdoulaye Fall</h4>
+                            <p class="text-gray-500 text-sm">Saint-Louis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Contactez-nous</h2>
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/2">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-md transition duration-300">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm h-full">
+                        <h3 class="text-xl font-bold mb-4">Nos coordonnées</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-3">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Adresse</h4>
+                                    <p class="text-gray-600">Dakar-Yoff, Sénégal</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-3">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Téléphone</h4>
+                                    <p class="text-gray-600">+221 77 384 18 17</p>
+                                    <p class="text-gray-600">+221 76 858 33 33</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-3">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Email</h4>
+                                    <p class="text-gray-600">khaliloulahi3@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-primary text-xl mr-3">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Heures d'ouverture</h4>
+                                    <p class="text-gray-600">Lundi - Vendredi: 8h - 18h</p>
+                                    <p class="text-gray-600">Samedi: 9h - 13h</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="font-semibold mb-2">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-primary hover:text-orange-600 text-2xl">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                                <a href="#" class="text-primary hover:text-orange-600 text-2xl">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="text-primary hover:text-orange-600 text-2xl">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="text-primary hover:text-orange-600 text-2xl">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Map -->
+    <div class="h-96 w-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.082374381568!2d-17.4656829246871!3d14.740677485736586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec172e7a0c4263f%3A0x3d5f3c5b7c7b8b8b!2sDakar-Yoff%2C%20Senegal!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <!-- Newsletter -->
+    <section class="py-12 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-4">Abonnez-vous à notre newsletter</h2>
+            <p class="mb-6 max-w-2xl mx-auto">Recevez les dernières offres et promotions directement dans votre boîte email.</p>
+            <form class="flex flex-col sm:flex-row max-w-md mx-auto sm:max-w-xl">
+                <input type="email" placeholder="Votre adresse email" class="flex-grow px-4 py-3 rounded sm:rounded-r-none focus:outline-none text-gray-800">
+                <button type="submit" class="bg-secondary hover:bg-blue-900 text-white font-bold px-6 py-3 rounded sm:rounded-l-none mt-2 sm:mt-0 transition duration-300">
+                    S'abonner
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-secondary text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AutoTechzone</h3>
+                    <p class="mb-4">Votre partenaire technologique et automobile au Sénégal. Produits de qualité à des prix compétitifs.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-primary text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-primary text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-primary text-xl"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Liens rapides</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-primary">Accueil</a></li>
+                        <li><a href="produits.html" class="hover:text-primary">Produits</a></li>
+                        <li><a href="vehicules.html" class="hover:text-primary">Véhicules</a></li>
+                        <li><a href="services.html" class="hover:text-primary">Services</a></li>
+                        <li><a href="#about" class="hover:text-primary">À propos</a></li>
+                        <li><a href="#contact" class="hover:text-primary">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Catégories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-primary">Informatique</a></li>
+                        <li><a href="#" class="hover:text-primary">Téléphonie</a></li>
+                        <li><a href="#" class="hover:text-primary">Véhicules</a></li>
+                        <li><a href="#" class="hover:text-primary">Pièces détachées</a></li>
+                        <li><a href="#" class="hover:text-primary">Accessoires</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-2 mt-1"></i>
+                            <span>Dakar-Yoff, Sénégal</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>+221 77 384 18 17</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-2"></i>
+                            <span>+221 76 858 33 33</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>khaliloulahi3@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2023 AutoTechzone. Tous droits réservés.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-primary">Conditions générales</a>
+                    <a href="#" class="hover:text-primary">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Admin Section -->
+    <section id="admin" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Administration</h2>
+            
+            <!-- Add Product Form -->
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md mb-8">
+                <h3 class="text-xl font-bold mb-6">Ajouter un nouveau produit</h3>
+                <form id="add-product-form" class="space-y-4">
+                    <div>
+                        <label for="product-name" class="block text-sm font-medium text-gray-700 mb-1">Nom du produit</label>
+                        <input type="text" id="product-name" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label for="product-description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea id="product-description" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                    </div>
+                    <div>
+                        <label for="product-price" class="block text-sm font-medium text-gray-700 mb-1">Prix (FCFA)</label>
+                        <input type="number" id="product-price" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label for="product-image-url" class="block text-sm font-medium text-gray-700 mb-1">URL de l'image principale</label>
+                        <input type="url" id="product-image-url" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div>
+                        <label for="product-category" class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+                        <select id="product-category" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="informatique">Informatique</option>
+                            <option value="telephonie">Téléphonie</option>
+                            <option value="vehicules">Véhicules</option>
+                            <option value="pieces">Pièces détachées</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-primary hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-md transition duration-300">
+                        Ajouter le produit
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Manage Products -->
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h3 class="text-xl font-bold mb-6">Gérer les produits</h3>
+                <div class="admin-panel">
+                    <h3>Gestion des Images</h3>
+                    <p class="mb-4">Cliquez sur le bouton d'image (📷) sur n'importe quel produit pour ajouter ou supprimer des images.</p>
+                    
+                    <h3>Gestion des Produits</h3>
+                    <p class="mb-4">Utilisez les boutons d'action sur chaque produit pour modifier ou supprimer des produits.</p>
+                    
+                    <div class="product-grid" id="admin-product-grid">
+                        <!-- Products will be populated here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Image Management Modal -->
+    <div id="image-modal" class="admin-login">
+        <div class="login-form" style="width: 600px;">
+            <div class="close-login" id="close-image-modal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="login-header">
+                <h2>Gestion des Images</h2>
+                <p>Modifier les images du produit</p>
+            </div>
+            <div class="image-upload">
+                <p>Ajouter une nouvelle image</p>
+                <input type="file" id="image-upload-input" accept="image/*">
+                <button class="bg-primary hover:bg-orange-600 text-white font-bold py-2 px-4 rounded mt-2" id="upload-image-btn">
+                    Parcourir
+                </button>
+            </div>
+            <div class="image-preview" id="image-preview">
+                <!-- Images will be added here -->
+            </div>
+            <button class="w-full bg-secondary hover:bg-blue-900 text-white font-bold py-3 px-4 rounded mt-4" id="save-images-btn">
+                Enregistrer les modifications
+            </button>
+        </div>
+    </div>
+    
+    <!-- Edit Product Modal -->
+    <div id="edit-modal" class="admin-login">
+        <div class="login-form">
+            <div class="close-login" id="close-edit-modal">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="login-header">
+                <h2>Modifier le produit</h2>
+                <p>Modifier les informations du produit</p>
+            </div>
+            <form id="edit-product-form" class="space-y-4">
+                <input type="hidden" id="edit-product-id">
+                <div>
+                    <label for="edit-product-name" class="block text-sm font-medium text-gray-700 mb-1">Nom du produit</label>
+                    <input type="text" id="edit-product-name" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div>
+                    <label for="edit-product-description" class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea id="edit-product-description" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                </div>
+                <div>
+                    <label for="edit-product-price" class="block text-sm font-medium text-gray-700 mb-1">Prix (FCFA)</label>
+                    <input type="number" id="edit-product-price" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div>
+                    <label for="edit-product-image-url" class="block text-sm font-medium text-gray-700 mb-1">URL de l'image principale</label>
+                    <input type="url" id="edit-product-image-url" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div>
+                    <label for="edit-product-category" class="block text-sm font-medium text-gray-700 mb-1">Catégorie</label>
+                    <select id="edit-product-category" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="informatique">Informatique</option>
+                        <option value="telephonie">Téléphonie</option>
+                        <option value="vehicules">Véhicules</option>
+                        <option value="pieces">Pièces détachées</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-md transition duration-300">
+                    Enregistrer les modifications
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/221773141817" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login" class="admin-login">
+        <div class="login-form">
+            <div class="close-login" id="close-login">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="login-header">
+                <h2>Connexion Administrateur</h2>
+                <p>Connectez-vous pour accéder à l'espace d'administration</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input type="text" id="username" name="username" required placeholder="Entrez votre nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" required placeholder="Entrez votre mot de passe">
+                    <div class="error-message" id="error-message">Nom d'utilisateur ou mot de passe incorrect</div>
+                </div>
+                <button type="submit" class="btn-login">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('open');
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add shadow to header on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+
+        // Prevent form submission
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            });
+        });
+
+        // Admin login functionality
+        const adminLink = document.getElementById('admin-link');
+        const adminLinkMobile = document.getElementById('admin-link-mobile');
+        const adminLogin = document.getElementById('admin-login');
+        const closeLogin = document.getElementById('close-login');
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+        
+        // Show login modal
+        function showLoginModal() {
+            adminLogin.classList.add('active');
+            errorMessage.style.display = 'none';
+        }
+        
+        // Hide login modal
+        function hideLoginModal() {
+            adminLogin.classList.remove('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            errorMessage.style.display = 'none';
+        }
+        
+        // Event listeners for admin links
+        adminLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginModal();
+        });
+        
+        adminLinkMobile.addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginModal();
+        });
+        
+        // Close login modal
+        closeLogin.addEventListener('click', hideLoginModal);
+        
+        // Click outside to close
+        adminLogin.addEventListener('click', function(e) {
+            if (e.target === adminLogin) {
+                hideLoginModal();
+            }
+        });
+        
+        // Login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication (in a real app, this would be done server-side)
+            if (username === 'admin' && password === 'password123') {
+                // Successful login - hide login and show admin section
+                hideLoginModal();
+                // Scroll to admin section
+                document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+                // Load admin products
+                loadAdminProducts();
+            } else {
+                // Show error message
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Product management
+        let products = [
+            {
+                id: 1,
+                name: "Laptop HP EliteBook",
+                description: "Core i7, 16GB RAM, 512GB SSD",
+                price: 850000,
+                imageUrl: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80",
+                category: "informatique",
+                images: [
+                    "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80"
+                ]
+            },
+            {
+                id: 2,
+                name: "MacBook Pro M1",
+                description: "8GB RAM, 256GB SSD, 13\" Retina",
+                price: 1200000,
+                imageUrl: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1626&q=80",
+                category: "informatique",
+                images: [
+                    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1626&q=80"
+                ]
+            },
+            {
+                id: 3,
+                name: "Samsung Galaxy S23",
+                description: "128GB, 8GB RAM, 50MP Camera",
+                price: 650000,
+                imageUrl: "https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "telephonie",
+                images: [
+                    "https://images.unsplash.com/photo-1592155931584-901ac15763e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                ]
+            },
+            {
+                id: 4,
+                name: "Imprimante HP LaserJet",
+                description: "Multifonction, WiFi, Impression recto-verso",
+                price: 320000,
+                imageUrl: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80",
+                category: "informatique",
+                images: [
+                    "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80"
+                ]
+            }
+        ];
+
+        let vehicles = [
+            {
+                id: 1,
+                name: "Toyota RAV4 2021",
+                description: "4x4, Automatique, 25,000 km",
+                price: 12500000,
+                imageUrl: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "vehicules",
+                images: [
+                    "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                ]
+            },
+            {
+                id: 2,
+                name: "Mercedes-Benz Classe C",
+                description: "2020, Diesel, 30,000 km",
+                price: 25000,
+                priceType: "day",
+                imageUrl: "https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "vehicules",
+                images: [
+                    "https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                ]
+            },
+            {
+                id: 3,
+                name: "Toyota Hilux 2018",
+                description: "4x4, Diesel, 75,000 km",
+                price: 9800000,
+                imageUrl: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1625&q=80",
+                category: "vehicules",
+                images: [
+                    "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1625&q=80"
+                ]
+            }
+        ];
+
+        // Add product form handler
+        document.getElementById('add-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('product-name').value;
+            const description = document.getElementById('product-description').value;
+            const price = document.getElementById('product-price').value;
+            const imageUrl = document.getElementById('product-image-url').value;
+            const category = document.getElementById('product-category').value;
+            
+            const newProduct = {
+                id: products.length + 1,
+                name: name,
+                description: description,
+                price: price,
+                imageUrl: imageUrl,
+                category: category,
+                images: [imageUrl]
+            };
+            
+            products.push(newProduct);
+            
+            // Reset form
+            this.reset();
+            
+            // Update admin panel
+            loadAdminProducts();
+            
+            alert('Produit ajouté avec succès!');
+        });
+
+        // Load products in admin panel
+        function loadAdminProducts() {
+            const productGrid = document.getElementById('admin-product-grid');
+            productGrid.innerHTML = '';
+            
+            [...products, ...vehicles].forEach(item => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-gray-50 p-4 rounded-lg';
+                productCard.innerHTML = `
+                    <div class="flex gap-4">
+                        <img src="${item.imageUrl}" alt="${item.name}" class="w-20 h-20 object-cover rounded">
+                        <div class="flex-1">
+                            <h4 class="font-bold">${item.name}</h4>
+                            <p class="text-sm text-gray-600">${item.description}</p>
+                            <p class="font-bold text-primary">${item.price.toLocaleString()} FCFA${item.priceType === 'day' ? '/jour' : ''}</p>
+                        </div>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Image management
+        const imageModal = document.getElementById('image-modal');
+        const closeImageModal = document.getElementById('close-image-modal');
+        const imagePreview = document.getElementById('image-preview');
+        const uploadImageBtn = document.getElementById('upload-image-btn');
+        const imageUploadInput = document.getElementById('image-upload-input');
+        const saveImagesBtn = document.getElementById('save-images-btn');
+        let currentProduct = null;
+
+        // Open image modal
+        document.querySelectorAll('.btn-image').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentProduct = this.closest('[data-product-id]') || this.closest('[data-vehicle-id]');
+                const productId = currentProduct.dataset.productId || currentProduct.dataset.vehicleId;
+                const product = products.find(p => p.id == productId) || vehicles.find(v => v.id == productId);
+                
+                imageModal.classList.add('active');
+                imagePreview.innerHTML = '';
+                
+                product.images.forEach((imgUrl, index) => {
+                    const imgItem = document.createElement('div');
+                    imgItem.className = 'image-item';
+                    imgItem.innerHTML = `
+                        <img src="${imgUrl}" alt="Image ${index + 1}">
+                        <div class="image-remove" data-index="${index}">×</div>
+                    `;
+                    imagePreview.appendChild(imgItem);
+                });
+            });
+        });
+
+        // Close image modal
+        closeImageModal.addEventListener('click', () => {
+            imageModal.classList.remove('active');
+        });
+
+        imageModal.addEventListener('click', function(e) {
+            if (e.target === imageModal) {
+                imageModal.classList.remove('active');
+            }
+        });
+
+        // Upload new image
+        uploadImageBtn.addEventListener('click', () => {
+            imageUploadInput.click();
+        });
+
+        imageUploadInput.addEventListener('change', function(e) {
+            if (e.target.files && e.target.files[0]) {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imgUrl = e.target.result;
+                    const product = products.find(p => p.id == currentProduct.dataset.productId) || 
+                                   vehicles.find(v => v.id == currentProduct.dataset.vehicleId);
+                    
+                    product.images.push(imgUrl);
+                    
+                    // Update preview
+                    const imgItem = document.createElement('div');
+                    imgItem.className = 'image-item';
+                    imgItem.innerHTML = `
+                        <img src="${imgUrl}" alt="Nouvelle image">
+                        <div class="image-remove" data-index="${product.images.length - 1}">×</div>
+                    `;
+                    imagePreview.appendChild(imgItem);
+                    
+                    // Update main image if it's the first one
+                    if (product.images.length === 1) {
+                        const imgElement = currentProduct.querySelector('.product-image');
+                        imgElement.src = imgUrl;
+                    }
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Remove image
+        imagePreview.addEventListener('click', function(e) {
+            if (e.target.classList.contains('image-remove')) {
+                const index = e.target.dataset.index;
+                const product = products.find(p => p.id == currentProduct.dataset.productId) || 
+                               vehicles.find(v => v.id == currentProduct.dataset.vehicleId);
+                
+                product.images.splice(index, 1);
+                e.target.closest('.image-item').remove();
+                
+                // Update main image if necessary
+                if (index === 0 && product.images.length > 0) {
+                    const imgElement = currentProduct.querySelector('.product-image');
+                    imgElement.src = product.images[0];
+                }
+            }
+        });
+
+        // Save images
+        saveImagesBtn.addEventListener('click', () => {
+            imageModal.classList.remove('active');
+            alert('Images mises à jour avec succès!');
+        });
+
+        // Edit product
+        const editModal = document.getElementById('edit-modal');
+        const closeEditModal = document.getElementById('close-edit-modal');
+        const editProductForm = document.getElementById('edit-product-form');
+
+        document.querySelectorAll('.btn-edit').forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentProduct = this.closest('[data-product-id]') || this.closest('[data-vehicle-id]');
+                const productId = currentProduct.dataset.productId || currentProduct.dataset.vehicleId;
+                const product = products.find(p => p.id == productId) || vehicles.find(v => v.id == productId);
+                
+                document.getElementById('edit-product-id').value = productId;
+                document.getElementById('edit-product-name').value = product.name;
+                document.getElementById('edit-product-description').value = product.description;
+                document.getElementById('edit-product-price').value = product.price;
+                document.getElementById('edit-product-image-url').value = product.imageUrl;
+                document.getElementById('edit-product-category').value = product.category;
+                
+                editModal.classList.add('active');
+            });
+        });
+
+        // Close edit modal
+        closeEditModal.addEventListener('click', () => {
+            editModal.classList.remove('active');
+        });
+
+        editModal.addEventListener('click', function(e) {
+            if (e.target === editModal) {
+                editModal.classList.remove('active');
+            }
+        });
+
+        // Save edited product
+        editProductForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const productId = document.getElementById('edit-product-id').value;
+            const product = products.find(p => p.id == productId) || vehicles.find(v => v.id == productId);
+            
+            if (product) {
+                product.name = document.getElementById('edit-product-name').value;
+                product.description = document.getElementById('edit-product-description').value;
+                product.price = document.getElementById('edit-product-price').value;
+                product.imageUrl = document.getElementById('edit-product-image-url').value;
+                product.category = document.getElementById('edit-product-category').value;
+                
+                // Update main image
+                const imgElement = document.querySelector(`[data-product-id="${productId}"] .product-image, [data-vehicle-id="${productId}"] .product-image`);
+                if (imgElement) {
+                    imgElement.src = product.imageUrl;
+                }
+                
+                // Update product name and description
+                const card = document.querySelector(`[data-product-id="${productId}"], [data-vehicle-id="${productId}"]`);
+                if (card) {
+                    card.querySelector('h3').textContent = product.name;
+                    card.querySelector('p').textContent = product.description;
+                    card.querySelector('.font-bold.text-primary').textContent = `${product.price.toLocaleString()} FCFA`;
+                }
+                
+                editModal.classList.remove('active');
+                loadAdminProducts();
+                alert('Produit mis à jour avec succès!');
+            }
+        });
+
+        // Delete product
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+                    const productCard = this.closest('[data-product-id]') || this.closest('[data-vehicle-id]');
+                    const productId = productCard.dataset.productId || productCard.dataset.vehicleId;
+                    const productIndex = products.findIndex(p => p.id == productId);
+                    const vehicleIndex = vehicles.findIndex(v => v.id == productId);
+                    
+                    if (productIndex > -1) {
+                        products.splice(productIndex, 1);
+                    } else if (vehicleIndex > -1) {
+                        vehicles.splice(vehicleIndex, 1);
+                    }
+                    
+                    productCard.remove();
+                    loadAdminProducts();
+                    alert('Produit supprimé avec succès!');
+                }
+            });
+        });
+
+        // Similar products functionality
+        document.querySelectorAll('.btn-similar-edit').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const similarCard = this.closest('.similar-product-card');
+                const productName = similarCard.querySelector('.similar-product-name').textContent;
+                const productPrice = similarCard.querySelector('.similar-product-price').textContent.replace(/[^0-9]/g, '');
+                
+                alert(`Modifier le produit: ${productName}\nActuel prix: ${parseInt(productPrice).toLocaleString()} FCFA`);
+            });
+        });
+
+        document.querySelectorAll('.btn-similar-image').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const similarCard = this.closest('.similar-product-card');
+                const productName = similarCard.querySelector('.similar-product-name').textContent;
+                
+                alert(`Changer l'image du produit: ${productName}`);
+            });
+        });
+
+        document.querySelectorAll('.btn-similar-delete').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const similarCard = this.closest('.similar-product-card');
+                const productName = similarCard.querySelector('.similar-product-name').textContent;
+                
+                if (confirm(`Êtes-vous sûr de vouloir supprimer le produit similaire: ${productName} ?`)) {
+                    similarCard.remove();
+                    alert(`Produit similaire "${productName}" supprimé avec succès!`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
