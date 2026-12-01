@@ -1,0 +1,14 @@
+# Configuration Netlify — AutoTechZone
+[build]
+  publish = "."
+  command = "echo Site statique AutoTechZone"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

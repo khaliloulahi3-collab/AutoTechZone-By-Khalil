@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace admin – Photos des produits | AutoTechZone</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen">
+<header class="bg-blue-900 text-white shadow">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center">
+    <a href="/" class="font-bold text-lg">AutoTechZone <span class="text-orange-400">By Khalil</span> <span class="text-blue-200 text-sm font-normal">· Espace admin</span></a>
+    <button type="button" id="deconnexion" class="hidden text-sm text-blue-100 hover:text-white"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Se déconnecter</button>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-8">
+  <!-- Connexion -->
+  <section id="ecran-connexion" class="max-w-md mx-auto bg-white rounded-xl shadow p-6">
+    <h1 class="text-2xl font-bold mb-2">Photos des produits</h1>
+    <p class="text-gray-600 mb-5">Entrez le mot de passe admin que vous avez choisi dans Netlify (variable <code class="bg-gray-100 px-1 rounded">ADMIN_PASSWORD</code>).</p>
+    <form id="form-connexion" class="space-y-4">
+      <label class="block"><span class="font-semibold">Mot de passe</span>
+        <input type="password" id="mdp" autocomplete="current-password" required class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+      <p id="erreur-connexion" class="hidden text-red-600 text-sm"></p>
+      <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold">Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Gestion des photos -->
+  <section id="ecran-admin" class="hidden">
+    <h1 class="text-2xl font-bold mb-1">Photos des produits et services</h1>
+    <p class="text-gray-600 mb-6">Choisissez un produit, puis ajoutez des photos sous différents angles. Elles apparaissent tout de suite sur le site, sans republier.</p>
+
+    <div class="bg-white rounded-xl shadow p-5 mb-6">
+      <label class="block font-semibold mb-1" for="choix-produit">Produit ou service</label>
+      <select id="choix-produit" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+      <p class="text-sm mt-2"><a id="lien-fiche" href="#" target="_blank" rel="noopener" class="text-orange-600 font-semibold hover:underline">Voir la page sur le site <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i></a></p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5 mb-6">
+      <h2 class="font-bold text-lg mb-3">Ajouter des photos</h2>
+      <label id="zone-depot" class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-blue-300 rounded-xl p-8 cursor-pointer hover:bg-blue-50 text-center">
+        <i class="fas fa-camera text-4xl text-blue-900" aria-hidden="true"></i>
+        <span class="font-semibold">Prendre une photo ou choisir dans la galerie</span>
+        <span class="text-sm text-gray-500">Plusieurs photos possibles · JPG, PNG ou WebP · réduites automatiquement</span>
+        <input type="file" id="fichiers" accept="image/jpeg,image/png,image/webp,image/*" multiple class="sr-only">
+      </label>
+      <div id="progression" class="hidden mt-4">
+        <div class="h-3 bg-gray-200 rounded-full overflow-hidden"><div id="barre" class="h-full bg-orange-500 transition-all" style="width:0%"></div></div>
+        <p id="texte-progression" class="text-sm text-gray-600 mt-2"></p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-5">
+      <h2 class="font-bold text-lg mb-1">Photos de ce produit</h2>
+      <p class="text-sm text-gray-500 mb-4">Les photos « du site » font partie de la version publiée et ne peuvent pas être supprimées ici. Les photos ajoutées s'affichent après elles.</p>
+      <div id="liste-photos" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+      <p id="aucune-photo" class="hidden text-gray-500">Aucune photo pour le moment.</p>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none transition-opacity"></div>
+
+<script src="/catalogue.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
