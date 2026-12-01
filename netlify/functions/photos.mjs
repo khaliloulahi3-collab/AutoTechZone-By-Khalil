@@ -4,6 +4,7 @@
 // GET  /api/photos?check=1        -> vérifie le mot de passe admin
 // POST /api/photos                -> ajoute une photo (admin) ; en-tête X-Produit, corps = image
 // DELETE /api/photos?key=<clé>    -> supprime une photo (admin)
+// PUT  /api/photos                 -> choisit la photo principale (admin) ; JSON { id, url } (url null = par défaut)
 import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual } from "node:crypto";
 
@@ -30,6 +31,12 @@ function autorise(req) {
   return recu.length > 0 && timingSafeEqual(a, b);
 }
 const url = (key) => "/api/photo/" + key;
+const PRINC = "_principales.json";
+const normal = (u) => String(u || "").replace(/^\//, "");
+const urlValide = (u) => /^images\/[a-zA-Z0-9._\/-]{1,150}\.(jpg|jpeg|png|webp)$/i.test(normal(u)) || /^api\/photo\/[a-z0-9][a-z0-9-]{1,79}\/[a-z0-9-]{4,40}\.(jpg|png|webp)$/.test(normal(u));
+async function principales(store) {
+  try { const d = await store.get(PRINC, { type: "json" }); return d && typeof d === "object" ? d : {}; } catch { return {}; }
+}
 
 async function lister(store, prefix) {
   const { blobs } = await store.list(prefix ? { prefix } : undefined);
@@ -52,12 +59,13 @@ export default async (req) => {
         const id = key.split("/")[0];
         (photos[id] = photos[id] || []).push({ key, url: url(key) });
       }
-      return json({ photos }, 200, cache);
+      return json({ photos, principales: await principales(store) }, 200, cache);
     }
     const id = q.get("id");
     if (!idValide(id)) return json({ erreur: "id_invalide" }, 400);
     const keys = await lister(store, id + "/");
-    return json({ photos: keys.map((key) => ({ key, url: url(key) })) }, 200, cache);
+    const P = await principales(store);
+    return json({ photos: keys.map((key) => ({ key, url: url(key) })), principale: P[id] || null }, 200, cache);
   }
 
   if (!autorise(req)) return json({ erreur: motDePasse() ? "mot_de_passe_incorrect" : "mot_de_passe_non_configure" }, 401);
@@ -80,7 +88,23 @@ export default async (req) => {
     const key = q.get("key");
     if (!cleValide(key)) return json({ erreur: "cle_invalide" }, 400);
     await store.delete(key);
+    const P = await principales(store);
+    const id = key.split("/")[0];
+    if (P[id] && normal(P[id]) === normal(url(key))) { delete P[id]; await store.setJSON(PRINC, P); }
     return json({ ok: true });
+  }
+
+  if (req.method === "PUT") {
+    let corps;
+    try { corps = await req.json(); } catch { return json({ erreur: "json_invalide" }, 400); }
+    const id = corps && corps.id;
+    if (!idValide(id)) return json({ erreur: "id_invalide" }, 400);
+    const P = await principales(store);
+    if (corps.url == null || corps.url === "") delete P[id];
+    else if (urlValide(corps.url)) P[id] = "/" + normal(corps.url);
+    else return json({ erreur: "photo_invalide" }, 400);
+    await store.setJSON(PRINC, P);
+    return json({ ok: true, principale: P[id] || null });
   }
 
   return json({ erreur: "methode_non_autorisee" }, 405);

@@ -124,9 +124,13 @@
     /* Photos ajoutées depuis l'espace admin */
     if (F.id) fetch('/api/photos?id=' + encodeURIComponent(F.id)).then(r => r.ok ? r.json() : null).then(d => {
         const extra = (d && d.photos ? d.photos : []).map(p => p.url);
-        if (!extra.length) return;
+        const princ = d && d.principale ? String(d.principale).replace(/^\//, '') : '';
+        if (!extra.length && !princ) return;
         // Pour un service, les photos ajoutées remplacent l'image d'illustration
-        photos = F.illustration ? extra : photos.concat(extra);
+        if (extra.length) photos = F.illustration ? extra : photos.concat(extra);
+        // Photo principale choisie dans l'espace admin : en premier
+        const k = princ ? photos.findIndex(u => String(u).replace(/^\//, '') === princ) : -1;
+        if (k > 0) photos.unshift(photos.splice(k, 1)[0]);
         initGalerie();
         const n = $('#nb-photos'); if (n) n.textContent = photos.length > 1 ? `${photos.length} photos` : '';
     }).catch(() => {});

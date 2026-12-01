@@ -12,6 +12,7 @@
         mot_de_passe_non_configure: 'Le mot de passe admin n\'est pas encore configuré dans Netlify (variable ADMIN_PASSWORD), ou le site n\'a pas été republié depuis.',
         format_non_accepte: 'Format non accepté (JPG, PNG ou WebP uniquement).',
         fichier_trop_lourd: 'Photo trop lourde.',
+        photo_invalide: 'Cette photo ne peut pas être choisie comme photo principale.',
         trop_de_photos: 'Ce produit a déjà 40 photos ajoutées : supprimez-en avant d\'en ajouter.',
         fiche_invalide: 'Le nom et la catégorie sont obligatoires.',
         id_invalide: 'Produit introuvable.',
@@ -101,32 +102,50 @@
         $('#lien-fiche').href = it.page;
         const liste = $('#liste-photos');
         liste.innerHTML = '<p class="col-span-full text-gray-500">Chargement…</p>';
-        let ajoutees = [];
-        try { ajoutees = (await api('GET', { id: it.id, frais: Date.now() })).photos || []; }
+        let ajoutees = [], principale = '';
+        try { const d = await api('GET', { id: it.id, frais: Date.now() }); ajoutees = d.photos || []; principale = d.principale || ''; }
         catch (e) { liste.innerHTML = `<p class="col-span-full text-red-600">${esc(msgErreur(e.message))}</p>`; return; }
-        const fixes = it.fixes.map(src => `
-            <figure class="rounded-lg overflow-hidden border bg-gray-50">
-              <img src="${esc(src.startsWith('http') ? src : '/' + src.replace(/^\//, ''))}" alt="" class="w-full h-32 object-cover" loading="lazy">
-              <figcaption class="text-xs text-gray-500 p-2"><i class="fas fa-lock" aria-hidden="true"></i> Photo du site</figcaption>
+        const norm = (u) => String(u || '').replace(/^\//, '');
+        const chemin = (src) => (src.startsWith('http') ? src : '/' + norm(src));
+        // Ordre affiché sur le site : la photo principale d'abord
+        const toutes = it.fixes.map(src => ({ src: chemin(src), fixe: true }))
+            .concat(ajoutees.map(p => ({ src: p.url, key: p.key })));
+        const kp = principale ? toutes.findIndex(x => norm(x.src) === norm(principale)) : -1;
+        const premiere = kp >= 0 ? kp : (it.illustration && ajoutees.length ? toutes.findIndex(x => !x.fixe) : 0);
+        const boutonPrinc = (x, k) => (k === premiere
+            ? '<span class="text-green-700 font-semibold"><i class="fas fa-star" aria-hidden="true"></i> Photo principale</span>'
+            : `<button type="button" data-principale="${esc(x.src)}" class="text-blue-700 hover:underline"><i class="far fa-star" aria-hidden="true"></i> Mettre en photo principale</button>`);
+        const cartes = toutes.map((x, k) => `
+            <figure class="rounded-lg overflow-hidden ${k === premiere ? 'border-4 border-green-500' : (x.fixe ? 'border' : 'border-2 border-orange-300')} bg-white flex flex-col">
+              <a href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.src)}" alt="" class="w-full h-32 object-cover" loading="lazy"></a>
+              <figcaption class="p-2 text-xs space-y-1">
+                <div class="flex justify-between items-center">
+                  ${x.fixe ? '<span class="text-gray-500"><i class="fas fa-lock" aria-hidden="true"></i> Photo du site</span>' : '<span class="text-orange-700 font-semibold">Ajoutée</span>'}
+                  ${x.fixe ? '' : `<button type="button" data-suppr="${esc(x.key)}" class="text-red-600 hover:underline"><i class="fas fa-trash" aria-hidden="true"></i> Supprimer</button>`}
+                </div>
+                <div>${boutonPrinc(x, k)}</div>
+              </figcaption>
             </figure>`).join('');
         const illus = it.illustration && !ajoutees.length ? `
             <figure class="rounded-lg overflow-hidden border bg-gray-50">
               <img src="${esc(it.illustration)}" alt="" class="w-full h-32 object-cover opacity-70" loading="lazy">
               <figcaption class="text-xs text-gray-500 p-2">Image d'illustration (remplacée dès que vous ajoutez vos photos)</figcaption>
             </figure>` : '';
-        const ajouts = ajoutees.map((p, k) => `
-            <figure class="rounded-lg overflow-hidden border-2 border-orange-300 bg-white">
-              <a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo ajoutée ${k + 1}" class="w-full h-32 object-cover" loading="lazy"></a>
-              <figcaption class="flex justify-between items-center p-2 text-xs">
-                <span class="text-orange-700 font-semibold">Ajoutée</span>
-                <button type="button" data-suppr="${esc(p.key)}" class="text-red-600 hover:underline"><i class="fas fa-trash" aria-hidden="true"></i> Supprimer</button>
-              </figcaption>
-            </figure>`).join('');
-        liste.innerHTML = fixes + illus + ajouts;
+        liste.innerHTML = cartes + illus;
+        const fixes = cartes, ajouts = '';
         $('#aucune-photo').classList.toggle('hidden', !!(fixes || illus || ajouts));
     }
 
     $('#liste-photos').addEventListener('click', async (e) => {
+        const bp = e.target.closest('[data-principale]');
+        if (bp) {
+            const it = courant(); bp.disabled = true;
+            try {
+                await api('PUT', null, JSON.stringify({ id: it.id, url: bp.dataset.principale }), { 'Content-Type': 'application/json' });
+                toast('Photo principale changée : déjà visible sur le site'); charger();
+            } catch (err) { bp.disabled = false; toast(msgErreur(err.message)); }
+            return;
+        }
         const b = e.target.closest('[data-suppr]'); if (!b) return;
         if (!confirm('Supprimer définitivement cette photo du site ?')) return;
         b.disabled = true;
