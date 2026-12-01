@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTechZone By Khalil | Ordinateurs, téléphones et informatique à Dakar – Livraison au Sénégal</title>
+    <meta name="description" content="Fournisseur informatique à Dakar (Yoff) : ordinateurs portables HP, Lenovo, Dell, téléphones, accessoires, réseau Wi-Fi et vidéosurveillance. Commande sur WhatsApp, paiement Wave ou Orange Money, livraison partout au Sénégal.">
+    <meta name="author" content="AutoTechZone By Khalil">
+    <link rel="canonical" href="https://autotechzonesn.com/">
+    <meta property="og:title" content="AutoTechZone By Khalil – Votre fournisseur informatique à Dakar">
+    <meta property="og:description" content="Ordinateurs, téléphones, accessoires, réseau et vidéosurveillance. Commande sur WhatsApp, livraison partout au Sénégal.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://autotechzonesn.com/">
+    <meta property="og:image" content="https://autotechzonesn.com/images/partage.jpg">
+    <meta property="og:locale" content="fr_SN">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ElectronicsStore", "name": "AutoTechZone By Khalil", "url": "https://autotechzonesn.com/", "image": "https://autotechzonesn.com/images/partage.jpg", "logo": "https://autotechzonesn.com/images/partage.jpg", "description": "Fournisseur informatique à Dakar : ordinateurs portables, téléphones, accessoires, réseau, vidéosurveillance. Livraison partout au Sénégal.", "telephone": "+221768583333", "email": "contact@autotechzonesn.com", "address": {"@type": "PostalAddress", "addressLocality": "Yoff, Dakar", "addressCountry": "SN"}, "areaServed": {"@type": "Country", "name": "Sénégal"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00"}], "paymentAccepted": "Wave, Orange Money, Mixx by Yas, Espèces", "currenciesAccepted": "XOF", "sameAs": ["https://www.facebook.com/profile.php?id=61596783811123", "https://www.instagram.com/autotechzone.sn"]}</script>
+
+    <!-- Tailwind via CDN : pratique pour démarrer. Pour la version finale, compiler le CSS. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        section[id], article[id] { scroll-margin-top: 80px; }
+        .produit-cible { outline: 4px solid #f97316; outline-offset: 2px; }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card { transition: transform .3s, box-shadow .3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+        .service-card { transition: transform .3s; }
+        .service-card:hover { transform: scale(1.03); }
+        #cart-panel { transition: transform .3s ease; }
+        .toast { transition: opacity .3s, transform .3s; }
+    </style>
+</head>
+<body class="font-sans bg-gray-100">
+
+<!-- ============ HEADER ============ -->
+<header class="bg-blue-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        <a href="#accueil" class="flex items-center space-x-2">
+            <i class="fas fa-car text-2xl text-orange-400" aria-hidden="true"></i>
+            <span class="text-xl md:text-2xl font-bold">AutoTechZone <span class="text-orange-400">By Khalil</span></span>
+        </a>
+
+        <nav class="hidden md:flex space-x-6" aria-label="Navigation principale">
+            <a href="#accueil" class="hover:text-orange-400 transition">Accueil</a>
+            <a href="#produits" class="hover:text-orange-400 transition">Produits</a>
+            <a href="#services" class="hover:text-orange-400 transition">Services</a>
+            <a href="#suivi" class="hover:text-orange-400 transition">Suivi</a>
+            <a href="#avis" class="hover:text-orange-400 transition">Avis</a>
+            <a href="#contact" class="hover:text-orange-400 transition">Contact</a>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+            <button type="button" class="hover:text-orange-400 transition relative" id="cart-button" aria-label="Ouvrir le panier">
+                <i class="fas fa-shopping-cart text-lg" aria-hidden="true"></i>
+                <span class="absolute -top-2 -right-3 bg-orange-500 text-white text-xs rounded-full h-5 min-w-[1.25rem] px-1 flex items-center justify-center" id="cart-count">0</span>
+            </button>
+            <a href="tel:+221773841817" class="hover:text-orange-400 transition" aria-label="Appeler AutoTechZone">
+                <i class="fas fa-phone" aria-hidden="true"></i>
+            </a>
+            <a href="https://wa.me/221768583333" target="_blank" rel="noopener" class="hover:text-orange-400 transition" aria-label="Écrire sur WhatsApp">
+                <i class="fab fa-whatsapp text-lg" aria-hidden="true"></i>
+            </a>
+            <button type="button" class="md:hidden" id="mobile-menu-button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="md:hidden hidden bg-blue-800 py-2 px-4" id="mobile-menu" aria-label="Navigation mobile">
+        <div class="flex flex-col space-y-3">
+            <a href="#accueil" class="hover:text-orange-400 transition">Accueil</a>
+            <a href="#produits" class="hover:text-orange-400 transition">Produits</a>
+            <a href="#services" class="hover:text-orange-400 transition">Services</a>
+            <a href="#suivi" class="hover:text-orange-400 transition">Suivi</a>
+            <a href="#avis" class="hover:text-orange-400 transition">Avis</a>
+            <a href="#contact" class="hover:text-orange-400 transition">Contact</a>
+        </div>
+    </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="accueil" class="hero text-white py-20 md:py-32 flex items-center">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Votre fournisseur informatique à Dakar</h1>
+        <p class="text-xl md:text-2xl mb-8">Ordinateurs, téléphones, réseau et vidéosurveillance – mais aussi véhicules et VTC – avec livraison partout au Sénégal</p>
+        <div class="flex flex-col md:flex-row justify-center gap-4">
+            <a href="#produits" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold transition">Voir nos produits</a>
+            <a href="#contact" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-900 text-white px-6 py-3 rounded-lg font-bold transition">Nous contacter</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ ATOUTS ============ -->
+<section class="bg-white py-16">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="flex flex-col items-center text-center p-4">
+                <div class="bg-blue-100 p-4 rounded-full mb-3"><i class="fas fa-shipping-fast text-blue-600 text-2xl" aria-hidden="true"></i></div>
+                <h2 class="font-bold mb-2">Livraison Nationale</h2>
+                <p class="text-gray-600">Livraison dans tout le Sénégal</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-4">
+                <div class="bg-orange-100 p-4 rounded-full mb-3"><i class="fas fa-mobile-alt text-orange-600 text-2xl" aria-hidden="true"></i></div>
+                <h2 class="font-bold mb-2">Paiement Mobile Money</h2>
+                <p class="text-gray-600">Wave, Orange Money, Mixx by Yas ou espèces à la livraison</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-4">
+                <div class="bg-green-100 p-4 rounded-full mb-3"><i class="fas fa-headset text-green-600 text-2xl" aria-hidden="true"></i></div>
+                <h2 class="font-bold mb-2">Service Après-Vente</h2>
+                <p class="text-gray-600">Assistance technique disponible</p>
+            </div>
+            <div class="flex flex-col items-center text-center p-4">
+                <div class="bg-purple-100 p-4 rounded-full mb-3"><i class="fas fa-tags text-purple-600 text-2xl" aria-hidden="true"></i></div>
+                <h2 class="font-bold mb-2">Prix Compétitifs</h2>
+                <p class="text-gray-600">Des prix justes, sans surprise</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PRODUITS ============ -->
+<section id="produits" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-6">Nos Produits</h2>
+
+        <!-- Filtres par catégorie (générés en JS) -->
+        <div id="category-filters" class="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Filtrer par catégorie"></div>
+
+        <!-- Grille des produits (générée en JS à partir de la liste PRODUITS plus bas) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"></div>
+
+        <p class="text-center text-gray-600 mt-10">
+            Vous cherchez un article qui n'est pas affiché ?
+            <a href="https://wa.me/221768583333?text=Bonjour%2C%20je%20cherche%20un%20article%20qui%20n%27est%20pas%20sur%20votre%20site%20%3A%20" target="_blank" rel="noopener" class="text-blue-700 font-semibold hover:underline">Demandez-nous sur WhatsApp</a>
+        </p>
+    </div>
+</section>
+
+<!-- ============ RAYONS (pages dédiées, utiles pour Google) ============ -->
+<section class="py-12 bg-gray-50 border-t">
+    <div class="container mx-auto px-4">
+        <h2 class="text-2xl font-bold text-center mb-6">Nos rayons</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-6xl mx-auto"><a href="/ordinateurs-dakar/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Ordinateurs portables, PC et imprimantes à Dakar</a><a href="/telephones-dakar/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Téléphones et smartphones à Dakar</a><a href="/accessoires-informatique-dakar/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Accessoires informatiques à Dakar</a><a href="/videosurveillance-dakar/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Vidéosurveillance et caméras de sécurité à Dakar</a><a href="/reseau-wifi-dakar/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Réseau et Wi-Fi pour bureaux et maisons à Dakar</a><a href="/equipement-bureau-dakar/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Écrans, vidéoprojecteurs et codes-barres à Dakar</a><a href="/fournisseur-informatique-entreprises/" class="bg-white border border-gray-200 hover:border-orange-400 hover:shadow rounded-lg px-4 py-3 font-semibold text-blue-900 transition">Fournisseur informatique pour entreprises et ONG à Dakar</a></div>
+    </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Nos Services</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md flex flex-col">
+                <div class="h-48 overflow-hidden">
+                    <a href="/services/vtc/" class="block w-full h-full"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58eaf55?auto=format&fit=crop&w=800&q=80" alt="Service de transport VTC" class="w-full h-full object-cover" loading="lazy"></a>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-blue-100 p-2 rounded-full mr-3"><i class="fas fa-car text-blue-600" aria-hidden="true"></i></div>
+                        <h3 class="font-bold text-lg"><a href="/services/vtc/" class="hover:text-orange-600">Service VTC</a></h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Transport professionnel dans tout Dakar et les régions du Sénégal.</p>
+                    <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Transferts aéroport AIBD</li>
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Courses en ville et longues distances</li>
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Chauffeurs expérimentés</li>
+                    </ul>
+                    <a href="/services/vtc/" class="text-sm text-orange-600 font-semibold hover:underline mb-3">Voir le détail <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/221768583333?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20VTC.%0ADate%20et%20heure%20%3A%20%0AD%C3%A9part%20%3A%20%0AArriv%C3%A9e%20%3A%20" target="_blank" rel="noopener" class="mt-auto text-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold transition">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Réserver un VTC
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md flex flex-col">
+                <div class="h-48 overflow-hidden">
+                    <a href="/services/apres-vente/" class="block w-full h-full"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Réparation de matériel électronique" class="w-full h-full object-cover" loading="lazy"></a>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-orange-100 p-2 rounded-full mr-3"><i class="fas fa-tools text-orange-600" aria-hidden="true"></i></div>
+                        <h3 class="font-bold text-lg"><a href="/services/apres-vente/" class="hover:text-orange-600">Service Après-Vente</a></h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Réparation et maintenance de vos appareils électroniques.</p>
+                    <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Diagnostic de téléphones et ordinateurs</li>
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Remplacement d'écrans et batteries</li>
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Garantie sur les produits vendus</li>
+                    </ul>
+                    <a href="/services/apres-vente/" class="text-sm text-orange-600 font-semibold hover:underline mb-3">Voir le détail <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/221768583333?text=Bonjour%2C%20j%27ai%20besoin%20du%20service%20apr%C3%A8s-vente.%0AAppareil%20%3A%20%0AProbl%C3%A8me%20%3A%20" target="_blank" rel="noopener" class="mt-auto text-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold transition">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Demander une réparation
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-card bg-gray-50 rounded-lg overflow-hidden shadow-md flex flex-col">
+                <div class="h-48 overflow-hidden">
+                    <a href="/services/location-vehicules/" class="block w-full h-full"><img src="https://images.unsplash.com/photo-1606768666853-403c90a9ad06?auto=format&fit=crop&w=800&q=80" alt="Location de véhicules" class="w-full h-full object-cover" loading="lazy"></a>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center mb-3">
+                        <div class="bg-green-100 p-2 rounded-full mr-3"><i class="fas fa-key text-green-600" aria-hidden="true"></i></div>
+                        <h3 class="font-bold text-lg"><a href="/services/location-vehicules/" class="hover:text-orange-600">Location de Véhicules</a></h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Location à court et long terme de véhicules de qualité.</p>
+                    <ul class="text-gray-600 text-sm space-y-1 mb-4">
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Avec ou sans chauffeur</li>
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>À la journée, à la semaine ou au mois</li>
+                        <li><i class="fas fa-check text-green-600 mr-2" aria-hidden="true"></i>Véhicules entretenus</li>
+                    </ul>
+                    <a href="/services/location-vehicules/" class="text-sm text-orange-600 font-semibold hover:underline mb-3">Voir le détail <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/221768583333?text=Bonjour%2C%20je%20souhaite%20louer%20un%20v%C3%A9hicule.%0ADates%20%3A%20%0AAvec%20ou%20sans%20chauffeur%20%3A%20" target="_blank" rel="noopener" class="mt-auto text-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded font-semibold transition">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Demander un devis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ MODES DE PAIEMENT ============ -->
+<section class="py-16 bg-blue-900 text-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-4">Modes de Paiement</h2>
+        <p class="text-center text-blue-100 mb-10 max-w-2xl mx-auto">Après votre commande sur WhatsApp, nous vous confirmons le montant et le numéro marchand. Aucun paiement n'est demandé sur ce site.</p>
+
+        <!-- Badges texte (pas de logos chargés depuis d'autres sites). Remplacez par vos logos officiels hébergés localement si vous le souhaitez. -->
+        <div class="flex flex-wrap justify-center gap-6">
+            <div class="bg-white text-gray-900 rounded-xl px-6 py-4 flex items-center gap-3 shadow">
+                <span class="w-10 h-10 rounded-full bg-sky-400 flex items-center justify-center text-white font-bold">W</span>
+                <span class="font-semibold">Wave</span>
+            </div>
+            <div class="bg-white text-gray-900 rounded-xl px-6 py-4 flex items-center gap-3 shadow">
+                <span class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold">OM</span>
+                <span class="font-semibold">Orange Money</span>
+            </div>
+            <div class="bg-white text-gray-900 rounded-xl px-6 py-4 flex items-center gap-3 shadow">
+                <span class="w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center text-gray-900 font-bold">M</span>
+                <span class="font-semibold">Mixx by Yas</span>
+            </div>
+            <div class="bg-white text-gray-900 rounded-xl px-6 py-4 flex items-center gap-3 shadow">
+                <span class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white"><i class="fas fa-money-bill-wave" aria-hidden="true"></i></span>
+                <span class="font-semibold">Espèces à la livraison</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SUIVI DE COMMANDE ============ -->
+<section id="suivi" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Suivi de Commande</h2>
+
+        <div class="max-w-md mx-auto bg-gray-50 p-6 rounded-lg shadow-md">
+            <h3 class="font-bold text-lg mb-2">Où en est votre commande ?</h3>
+            <p class="text-gray-600 text-sm mb-4">Entrez le numéro reçu lors de votre commande (ex. ATZ-261121-4821). Nous vous répondons sur WhatsApp.</p>
+            <form id="tracking-form" class="space-y-4" novalidate>
+                <div>
+                    <label for="order-number" class="block text-gray-700 mb-1">Numéro de commande</label>
+                    <input type="text" id="order-number" name="order" required placeholder="ATZ-..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="track-phone" class="block text-gray-700 mb-1">Numéro de téléphone</label>
+                    <input type="tel" id="track-phone" name="phone" required placeholder="77 000 00 00" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <p class="text-red-600 text-sm hidden" id="tracking-error">Merci de remplir les deux champs.</p>
+                <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-bold transition w-full">
+                    <i class="fab fa-whatsapp mr-1" aria-hidden="true"></i> Demander le suivi
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="avis" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-3">Avis clients</h2>
+        <p class="text-gray-600 text-center max-w-2xl mx-auto mb-10">Vous avez acheté chez nous ou fait appel à nos services ? Votre avis nous aide à nous améliorer et aide d'autres clients à nous choisir.</p>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-5xl mx-auto">
+            <div class="bg-blue-50 rounded-xl p-6 flex flex-col gap-4">
+                <h3 class="text-xl font-bold">Ce que disent nos clients</h3>
+                <div id="avis-liste" class="space-y-4"></div>
+                <p id="avis-vide" class="text-gray-600">Les premiers avis de nos clients seront publiés ici. Soyez le premier à partager votre expérience !</p>
+                <a href="https://www.facebook.com/profile.php?id=61596783811123&amp;sk=reviews" target="_blank" rel="noopener" class="mt-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-semibold transition">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i> Donner votre avis sur Facebook
+                </a>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Notez nos prestations</h3>
+                <form id="avis-form" name="avis" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4" novalidate>
+                    <input type="hidden" name="form-name" value="avis">
+                    <p class="hidden"><label>Ne pas remplir : <input name="bot-field"></label></p>
+                    <fieldset>
+                        <legend class="block text-gray-700 mb-1">Votre note *</legend>
+                        <div class="flex gap-1" id="avis-etoiles" role="radiogroup" aria-label="Note sur 5">
+                            <label class="cursor-pointer"><input type="radio" name="note" value="1" class="sr-only" required><i class="fas fa-star text-3xl text-gray-300" aria-hidden="true"></i><span class="sr-only">1 étoile</span></label>
+                            <label class="cursor-pointer"><input type="radio" name="note" value="2" class="sr-only"><i class="fas fa-star text-3xl text-gray-300" aria-hidden="true"></i><span class="sr-only">2 étoiles</span></label>
+                            <label class="cursor-pointer"><input type="radio" name="note" value="3" class="sr-only"><i class="fas fa-star text-3xl text-gray-300" aria-hidden="true"></i><span class="sr-only">3 étoiles</span></label>
+                            <label class="cursor-pointer"><input type="radio" name="note" value="4" class="sr-only"><i class="fas fa-star text-3xl text-gray-300" aria-hidden="true"></i><span class="sr-only">4 étoiles</span></label>
+                            <label class="cursor-pointer"><input type="radio" name="note" value="5" class="sr-only"><i class="fas fa-star text-3xl text-gray-300" aria-hidden="true"></i><span class="sr-only">5 étoiles</span></label>
+                        </div>
+                    </fieldset>
+                    <div>
+                        <label for="avis-nom" class="block text-gray-700 mb-1">Votre prénom ou entreprise *</label>
+                        <input type="text" id="avis-nom" name="nom" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="avis-achat" class="block text-gray-700 mb-1">Produit ou service concerné</label>
+                        <input type="text" id="avis-achat" name="achat" placeholder="Ex. : ordinateur portable, installation caméras…" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="avis-texte" class="block text-gray-700 mb-1">Votre avis *</label>
+                        <textarea id="avis-texte" name="avis" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <label class="flex items-start gap-2 text-sm text-gray-600"><input type="checkbox" name="publication" value="oui" class="mt-1"> J'accepte que mon avis (prénom et commentaire) soit publié sur le site.</label>
+                    <p class="text-red-600 text-sm hidden" id="avis-error">Merci de choisir une note et de remplir les champs marqués d'un *.</p>
+                    <p class="text-green-700 font-semibold hidden" id="avis-merci" role="status">Merci pour votre avis ! Il a bien été envoyé.</p>
+                    <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-lg font-bold transition">Envoyer mon avis</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Contactez-nous</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <h3 class="text-xl font-bold mb-4">Informations de contact</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-2 rounded-full mr-4"><i class="fas fa-map-marker-alt text-blue-600" aria-hidden="true"></i></div>
+                        <div>
+                            <h4 class="font-bold">Adresse</h4>
+                            <p class="text-gray-600">Dakar-Yoff, Sénégal</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-green-100 p-2 rounded-full mr-4"><i class="fas fa-phone-alt text-green-600" aria-hidden="true"></i></div>
+                        <div>
+                            <h4 class="font-bold">WhatsApp Business</h4>
+                            <p class="text-gray-600"><a href="https://wa.me/221768583333" target="_blank" rel="noopener" class="hover:underline">+221 76 858 33 33</a></p>
+                            <h4 class="font-bold mt-2">Téléphone</h4>
+                            <p class="text-gray-600"><a href="tel:+221773841817" class="hover:underline">+221 77 384 18 17</a> · <a href="tel:+221768583333" class="hover:underline">76 858 33 33</a></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-orange-100 p-2 rounded-full mr-4"><i class="fas fa-envelope text-orange-600" aria-hidden="true"></i></div>
+                        <div>
+                            <h4 class="font-bold">Email</h4>
+                            <p class="text-gray-600"><a href="mailto:contact@autotechzonesn.com" class="hover:underline">contact@autotechzonesn.com</a></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-purple-100 p-2 rounded-full mr-4"><i class="fas fa-clock text-purple-600" aria-hidden="true"></i></div>
+                        <div>
+                            <h4 class="font-bold">Heures d'ouverture</h4>
+                            <p class="text-gray-600">Lundi - Samedi : 8h00 - 20h00</p>
+                            <p class="text-gray-600">Dimanche : 10h00 - 18h00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8">
+                    <h4 class="font-bold mb-3">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/profile.php?id=61596783811123" target="_blank" rel="noopener" aria-label="Facebook" class="bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 flex items-center justify-center rounded-full transition"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/autotechzone.sn" target="_blank" rel="noopener" aria-label="Instagram" class="bg-pink-600 hover:bg-pink-700 text-white w-10 h-10 flex items-center justify-center rounded-full transition"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/221768583333" target="_blank" rel="noopener" aria-label="WhatsApp" class="bg-green-500 hover:bg-green-600 text-white w-10 h-10 flex items-center justify-center rounded-full transition">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold mb-4">Envoyez-nous un message</h3>
+                <form id="contact-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="name" class="block text-gray-700 mb-1">Nom complet *</label>
+                        <input type="text" id="name" name="name" required autocomplete="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-gray-700 mb-1">Téléphone *</label>
+                        <input type="tel" id="phone" name="phone" required autocomplete="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-700 mb-1">Email (facultatif)</label>
+                        <input type="email" id="email" name="email" autocomplete="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="subject" class="block text-gray-700 mb-1">Sujet *</label>
+                        <select id="subject" name="subject" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Sélectionnez un sujet</option>
+                            <option value="Demande d'achat">Demande d'achat</option>
+                            <option value="Service après-vente">Service après-vente</option>
+                            <option value="Service VTC">Service VTC</option>
+                            <option value="Location de véhicule">Location de véhicule</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700 mb-1">Message *</label>
+                        <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <p class="text-red-600 text-sm hidden" id="contact-error">Merci de remplir les champs marqués d'un *.</p>
+                    <button type="submit" class="bg-blue-900 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-bold transition w-full">
+                        <i class="fab fa-whatsapp mr-1" aria-hidden="true"></i> Envoyer via WhatsApp
+                    </button>
+                    <p class="text-xs text-gray-500">Le message s'ouvre dans WhatsApp, prêt à être envoyé.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CARTE ============ -->
+<!-- Pour une position exacte : Google Maps > votre adresse > Partager > Intégrer une carte, puis collez le lien "src" ici. -->
+<div class="h-96 w-full">
+    <iframe src="https://www.google.com/maps?q=Yoff,+Dakar,+S%C3%A9n%C3%A9gal&z=14&output=embed" title="Localisation d'AutoTechZone à Dakar-Yoff" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fas fa-car text-2xl text-orange-400" aria-hidden="true"></i>
+                    <span class="text-xl font-bold">AutoTechZone <span class="text-orange-400">By Khalil</span></span>
+                </div>
+                <p class="text-gray-400">Votre partenaire pour les technologies et services automobiles au Sénégal. Qualité, fiabilité et prix compétitifs.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                <ul class="space-y-2">
+                    <li><a href="#accueil" class="text-gray-400 hover:text-orange-400 transition">Accueil</a></li>
+                    <li><a href="#produits" class="text-gray-400 hover:text-orange-400 transition">Produits</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-orange-400 transition">Services</a></li>
+                    <li><a href="#suivi" class="text-gray-400 hover:text-orange-400 transition">Suivi de commande</a></li>
+                    <li><a href="#avis" class="text-gray-400 hover:text-orange-400 transition">Avis clients</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-orange-400 transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold mb-4">Nos Catégories</h4>
+                <ul class="space-y-2" id="footer-categories"></ul>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold mb-4">Nos offres sur WhatsApp</h4>
+                <p class="text-gray-400 mb-4">Recevez nos nouveautés et promotions directement sur votre téléphone.</p>
+                <a href="https://wa.me/221768583333?text=Bonjour%2C%20je%20souhaite%20recevoir%20vos%20offres%20et%20nouveaut%C3%A9s." target="_blank" rel="noopener" class="inline-block bg-orange-500 hover:bg-orange-600 px-4 py-2 rounded-lg font-semibold transition">
+                    <i class="fab fa-whatsapp mr-1" aria-hidden="true"></i> Je m'abonne
+                </a>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400">© <span id="year"></span> AutoTechZone By Khalil. Tous droits réservés.</p>
+            <!-- À ajouter : liens vers les mentions légales (NINEA, RCCM), CGV et politique de confidentialité une fois rédigées. -->
+        </div>
+    </div>
+</footer>
+
+<!-- Bouton WhatsApp flottant -->
+<a href="https://wa.me/221768583333" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp" class="fixed bottom-6 right-6 z-20 bg-green-500 hover:bg-green-600 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-lg transition transform hover:scale-110">
+    <i class="fab fa-whatsapp text-2xl" aria-hidden="true"></i>
+</a>
+
+<!-- ============ PANIER (panneau latéral) ============ -->
+<div id="cart-overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+<aside id="cart-panel" class="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl flex flex-col translate-x-full" aria-label="Panier" aria-hidden="true">
+    <div class="flex justify-between items-center px-5 py-4 border-b">
+        <h2 class="text-xl font-bold">Mon panier</h2>
+        <button type="button" id="cart-close" class="text-gray-500 hover:text-gray-900" aria-label="Fermer le panier"><i class="fas fa-times text-xl" aria-hidden="true"></i></button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-4">
+        <div id="cart-empty" class="text-center text-gray-500 py-12">
+            <i class="fas fa-shopping-cart text-4xl mb-3" aria-hidden="true"></i>
+            <p>Votre panier est vide.</p>
+        </div>
+        <ul id="cart-items" class="space-y-4"></ul>
+
+        <!-- Formulaire de validation -->
+        <form id="checkout-form" class="space-y-3 mt-6 hidden" novalidate>
+            <h3 class="font-bold text-lg">Vos coordonnées</h3>
+            <div>
+                <label for="co-name" class="block text-gray-700 text-sm mb-1">Nom complet *</label>
+                <input type="text" id="co-name" name="name" required autocomplete="name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+                <label for="co-phone" class="block text-gray-700 text-sm mb-1">Téléphone *</label>
+                <input type="tel" id="co-phone" name="phone" required autocomplete="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+                <label for="co-address" class="block text-gray-700 text-sm mb-1">Adresse de livraison (ville, quartier) *</label>
+                <input type="text" id="co-address" name="address" required autocomplete="street-address" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+                <label for="co-payment" class="block text-gray-700 text-sm mb-1">Mode de paiement *</label>
+                <select id="co-payment" name="payment" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">Choisissez</option>
+                    <option>Wave</option>
+                    <option>Orange Money</option>
+                    <option>Mixx by Yas</option>
+                    <option>Espèces à la livraison</option>
+                </select>
+            </div>
+            <div>
+                <label for="co-note" class="block text-gray-700 text-sm mb-1">Remarque (facultatif)</label>
+                <textarea id="co-note" name="note" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <p class="text-red-600 text-sm hidden" id="checkout-error">Merci de remplir les champs marqués d'un *.</p>
+        </form>
+    </div>
+
+    <div id="cart-footer" class="border-t px-5 py-4 hidden">
+        <div class="flex justify-between font-bold text-lg mb-1">
+            <span>Total</span><span id="cart-total">0 FCFA</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">Frais de livraison confirmés sur WhatsApp selon votre quartier.</p>
+        <button type="submit" form="checkout-form" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-lg font-bold transition">
+            <i class="fab fa-whatsapp mr-1" aria-hidden="true"></i> Commander sur WhatsApp
+        </button>
+        <button type="button" id="cart-clear" class="w-full text-sm text-gray-500 hover:text-red-600 mt-2">Vider le panier</button>
+    </div>
+</aside>
+
+<!-- Notification -->
+<div id="toast" class="toast fixed bottom-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none translate-y-4"></div>
+
+<script src="/catalogue.js"></script>
+<script>
+/* ==================================================================
+   CONFIGURATION — modifiez ici
+   ================================================================== */
+/* Le catalogue (PRODUITS, CATEGORIES, ICONES, SERVICES, WHATSAPP) est dans /catalogue.js */
+
+/* ==================================================================
+   OUTILS
+   ================================================================== */
+const $ = (sel) => document.querySelector(sel);
+const fcfa = (n) => n.toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' FCFA';
+const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const openWhatsApp = (text) => window.open(waLink(text), '_blank', 'noopener');
+
+function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.remove('opacity-0', 'translate-y-4');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2200);
+}
+
+/* Stockage local protégé (certains navigateurs le bloquent) */
+const store = {
+    get(key, def) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; } catch { return def; } },
+    set(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* ignoré */ } },
+};
+
+/* ==================================================================
+   CATALOGUE
+   ================================================================== */
+let filtreActif = 'tous';
+
+function renderFilters() {
+    const wrap = $('#category-filters');
+    const cats = [['tous', 'Tous'], ...Object.entries(CATEGORIES).filter(([k]) => PRODUITS.some(p => p.categorie === k))];
+    wrap.innerHTML = cats.map(([k, label]) => `
+        <button type="button" data-cat="${k}" aria-pressed="${k === filtreActif}"
+            class="px-4 py-2 rounded-full border font-semibold transition ${k === filtreActif ? 'bg-blue-900 text-white border-blue-900' : 'bg-white text-blue-900 border-blue-900 hover:bg-blue-50'}">
+            ${label}
+        </button>`).join('');
+
+    $('#footer-categories').innerHTML = cats.slice(1).map(([k, label]) =>
+        `<li><a href="#produits" data-footer-cat="${k}" class="text-gray-400 hover:text-orange-400 transition">${label}</a></li>`).join('');
+}
+
+const prixTexte = (p) => p.prix == null ? (p.categorie === 'surcommande' ? 'Devis gratuit · délai selon disponibilité' : 'Prix sur demande') : (p.aPartirDe ? 'À partir de ' : '') + fcfa(p.prix);
+const surDemande = (p) => p.prix == null || p.categorie === 'vehicules';
+const estSurCommande = (p) => p.categorie === 'surcommande';
+
+const lienProduit = (p) => `/produits/${p.id}/`;
+
+function visuel(p) {
+    if (p.galerie && p.galerie.length > 1) return `
+        <a href="${lienProduit(p)}" class="block w-full h-full"><img src="${escapeHtml(p.galerie[0])}" alt="${escapeHtml(p.nom)} – photo 1" data-gal-img="${p.id}" data-idx="0" class="w-full h-full object-cover" loading="lazy"></a>
+        <button type="button" data-gal="${p.id}" data-dir="-1" aria-label="Photo précédente" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white w-9 h-9 rounded-full"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" data-gal="${p.id}" data-dir="1" aria-label="Photo suivante" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white w-9 h-9 rounded-full"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        <span data-gal-count="${p.id}" class="absolute bottom-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded">1 / ${p.galerie.length}</span>`;
+    if (p.image) return `<a href="${lienProduit(p)}" class="block w-full h-full"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nom)}" class="w-full h-full object-cover" loading="lazy"></a>`;
+    return `<a href="${lienProduit(p)}" class="block w-full h-full"><div class="w-full h-full bg-gradient-to-br from-blue-900 to-blue-700 flex flex-col items-center justify-center text-white gap-2">
+              <i class="fas ${p.icone || ICONES[p.categorie] || 'fa-box'} text-5xl text-orange-400" aria-hidden="true"></i>
+              <span class="text-sm text-blue-100">Photo à venir</span></div></a>`;
+}
+
+function renderProducts() {
+    const liste = PRODUITS.filter(p => filtreActif === 'tous' || p.categorie === filtreActif);
+    $('#product-grid').innerHTML = liste.map(p => {
+        const badgeColor = p.badge === 'Promo' ? 'bg-red-500' : 'bg-orange-500';
+        let action;
+        if (p.categorie === 'vehicules') {
+            action = `<a href="${waLink(`Bonjour, je suis intéressé(e) par le véhicule ${p.nom} à ${fcfa(p.prix)}. Est-il toujours disponible ? Peut-on organiser une visite ?`)}" target="_blank" rel="noopener"
+                  class="flex-1 text-center bg-blue-900 hover:bg-blue-800 text-white px-3 py-2 rounded text-sm font-semibold transition">Demander une visite</a>`;
+        } else if (surDemande(p)) {
+            action = `<a href="${waLink(estSurCommande(p) ? `Bonjour, je souhaite un devis pour : ${p.nom}.\nMon besoin : ` : `Bonjour, je souhaite connaître le prix et la disponibilité de : ${p.nom}.`)}" target="_blank" rel="noopener"
+                  class="flex-1 text-center bg-blue-900 hover:bg-blue-800 text-white px-3 py-2 rounded text-sm font-semibold transition">${estSurCommande(p) ? 'Demander un devis' : 'Demander le prix'}</a>`;
+        } else {
+            action = `<button type="button" data-add="${p.id}" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white px-3 py-2 rounded text-sm font-semibold transition">
+                  <i class="fas fa-cart-plus mr-1" aria-hidden="true"></i>Ajouter</button>`;
+        }
+        return `
+        <article id="p-${p.id}" class="product-card bg-white rounded-lg overflow-hidden shadow-md flex flex-col">
+            <div class="relative h-56 overflow-hidden bg-gray-100">
+                ${visuel(p)}
+                ${p.badge ? `<span class="absolute top-2 right-2 ${badgeColor} text-white text-xs font-bold px-2 py-1 rounded">${escapeHtml(p.badge)}</span>` : ''}
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+                <span class="text-xs uppercase tracking-wide text-gray-500 mb-1">${CATEGORIES[p.categorie] || ''}</span>
+                <h3 class="font-bold text-lg mb-1"><a href="${lienProduit(p)}" class="hover:text-orange-600">${escapeHtml(p.nom)}</a></h3>
+                <p class="text-gray-600 text-sm mb-2">${escapeHtml(p.description)}</p>
+                <a href="${lienProduit(p)}" class="text-sm text-orange-600 font-semibold hover:underline mb-3">${(p.galerie && p.galerie.length > 1) ? `Voir les ${p.galerie.length} photos et le détail` : 'Voir le détail'} <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
+                <p class="font-bold ${p.prix == null ? 'text-orange-600' : 'text-blue-900'} text-lg mb-3 mt-auto">${prixTexte(p)}</p>
+                <div class="flex gap-2">
+                    ${action}
+                    <a href="${waLink(`Bonjour, je suis intéressé(e) par : ${p.nom}${p.prix != null ? ' (' + prixTexte(p) + ')' : ''}.`)}" target="_blank" rel="noopener"
+                       aria-label="Poser une question sur ${escapeHtml(p.nom)} via WhatsApp"
+                       class="bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded text-sm transition"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </article>`;
+    }).join('') || '<p class="col-span-full text-center text-gray-500">Aucun produit dans cette catégorie pour le moment.</p>';
+}
+
+$('#category-filters').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cat]');
+    if (!b) return;
+    filtreActif = b.dataset.cat;
+    renderFilters(); renderProducts();
+});
+$('#footer-categories').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-footer-cat]');
+    if (!a) return;
+    filtreActif = a.dataset.footerCat;
+    renderFilters(); renderProducts();
+});
+
+/* ==================================================================
+   PANIER
+   ================================================================== */
+let panier = store.get('atz-panier', {});
+if (!panier || typeof panier !== 'object' || Array.isArray(panier)) panier = {};
+// Retire les produits qui n'existent plus dans le catalogue (ou les quantités invalides)
+Object.keys(panier).forEach(id => {
+    const p = PRODUITS.find(x => x.id === id);
+    if (!p || surDemande(p) || !(Number(panier[id]) > 0)) delete panier[id];
+    else panier[id] = Math.floor(Number(panier[id]));
+});
+
+const sauver = () => store.set('atz-panier', panier);
+const lignes = () => Object.entries(panier).map(([id, qte]) => ({ p: PRODUITS.find(x => x.id === id), qte })).filter(l => l.p);
+const total = () => lignes().reduce((s, l) => s + l.p.prix * l.qte, 0);
+const nbArticles = () => lignes().reduce((s, l) => s + l.qte, 0);
+
+function renderCart() {
+    const ls = lignes();
+    $('#cart-count').textContent = nbArticles();
+    $('#cart-empty').classList.toggle('hidden', ls.length > 0);
+    $('#checkout-form').classList.toggle('hidden', ls.length === 0);
+    $('#cart-footer').classList.toggle('hidden', ls.length === 0);
+    $('#cart-total').textContent = fcfa(total());
+    $('#cart-items').innerHTML = ls.map(({ p, qte }) => `
+        <li class="flex gap-3 items-center">
+            ${p.image ? `<img src="${escapeHtml(p.image)}" alt="" class="w-16 h-16 object-cover rounded">` : `<div class="w-16 h-16 rounded bg-blue-900 flex items-center justify-center"><i class="fas ${p.icone || ICONES[p.categorie] || 'fa-box'} text-orange-400 text-xl" aria-hidden="true"></i></div>`}
+            <div class="flex-1 min-w-0">
+                <p class="font-semibold truncate">${escapeHtml(p.nom)}</p>
+                <p class="text-sm text-gray-500">${fcfa(p.prix)}</p>
+                <div class="flex items-center gap-2 mt-1">
+                    <button type="button" data-dec="${p.id}" class="w-7 h-7 border rounded hover:bg-gray-100" aria-label="Retirer un ${escapeHtml(p.nom)}">−</button>
+                    <span class="w-6 text-center" aria-label="Quantité">${qte}</span>
+                    <button type="button" data-inc="${p.id}" class="w-7 h-7 border rounded hover:bg-gray-100" aria-label="Ajouter un ${escapeHtml(p.nom)}">+</button>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="font-bold text-sm">${fcfa(p.prix * qte)}</p>
+                <button type="button" data-del="${p.id}" class="text-xs text-red-600 hover:underline mt-1">Supprimer</button>
+            </div>
+        </li>`).join('');
+}
+
+function ajouter(id) {
+    panier[id] = (panier[id] || 0) + 1;
+    sauver(); renderCart();
+    const p = PRODUITS.find(x => x.id === id);
+    toast(`${p.nom} ajouté au panier`);
+}
+
+$('#product-grid').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-add]');
+    if (b) ajouter(b.dataset.add);
+    const g = e.target.closest('[data-gal]');
+    if (g) {
+        const p = PRODUITS.find(x => x.id === g.dataset.gal);
+        const img = document.querySelector(`[data-gal-img="${p.id}"]`);
+        const n = p.galerie.length;
+        const i = (Number(img.dataset.idx) + Number(g.dataset.dir) + n) % n;
+        img.dataset.idx = i; img.src = p.galerie[i]; img.alt = `${p.nom} – photo ${i + 1}`;
+        document.querySelector(`[data-gal-count="${p.id}"]`).textContent = `${i + 1} / ${n}`;
+    }
+});
+
+$('#cart-items').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.inc) panier[b.dataset.inc]++;
+    if (b.dataset.dec) { panier[b.dataset.dec]--; if (panier[b.dataset.dec] <= 0) delete panier[b.dataset.dec]; }
+    if (b.dataset.del) delete panier[b.dataset.del];
+    sauver(); renderCart();
+});
+
+$('#cart-clear').addEventListener('click', () => { panier = {}; sauver(); renderCart(); });
+
+function ouvrirPanier() {
+    $('#cart-panel').classList.remove('translate-x-full');
+    $('#cart-panel').setAttribute('aria-hidden', 'false');
+    $('#cart-overlay').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+function fermerPanier() {
+    $('#cart-panel').classList.add('translate-x-full');
+    $('#cart-panel').setAttribute('aria-hidden', 'true');
+    $('#cart-overlay').classList.add('hidden');
+    document.body.style.overflow = '';
+}
+$('#cart-button').addEventListener('click', ouvrirPanier);
+$('#cart-close').addEventListener('click', fermerPanier);
+$('#cart-overlay').addEventListener('click', fermerPanier);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermerPanier(); });
+
+/* Numéro de commande : ATZ-AAMMJJ-XXXX */
+function numeroCommande() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `ATZ-${String(d.getFullYear()).slice(2)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
+/* Vérifie les champs requis d'un formulaire, affiche l'erreur, renvoie true si tout est rempli */
+function valider(form, errorEl) {
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(f => {
+        const vide = !f.value.trim();
+        f.classList.toggle('border-red-500', vide);
+        if (vide) ok = false;
+    });
+    errorEl.classList.toggle('hidden', ok);
+    if (!ok) form.querySelector('.border-red-500')?.focus();
+    return ok;
+}
+
+$('#checkout-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!lignes().length) return;
+    if (!valider(f, $('#checkout-error'))) return;
+
+    const num = numeroCommande();
+    const detail = lignes().map(({ p, qte }) => `• ${qte} x ${p.nom} — ${fcfa(p.prix * qte)}${p.aPartirDe ? ' (prix de base, selon configuration)' : ''}`).join('\n');
+    const msg =
+`Bonjour AutoTechZone, je souhaite passer commande.
+
+Commande n° ${num}
+${detail}
+
+Total : ${fcfa(total())} (hors livraison)
+
+Nom : ${f.name.value.trim()}
+Téléphone : ${f.phone.value.trim()}
+Livraison : ${f.address.value.trim()}
+Paiement : ${f.payment.value}${f.note.value.trim() ? `\nRemarque : ${f.note.value.trim()}` : ''}`;
+
+    openWhatsApp(msg);
+    toast(`Commande ${num} préparée. Envoyez le message WhatsApp pour la confirmer.`);
+    panier = {}; sauver(); renderCart(); f.reset(); fermerPanier();
+});
+
+/* ==================================================================
+   FORMULAIRES : SUIVI & CONTACT (envoi via WhatsApp)
+   ================================================================== */
+$('#tracking-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!valider(f, $('#tracking-error'))) return;
+    openWhatsApp(`Bonjour, je souhaite connaître l'état de ma commande n° ${f.order.value.trim()}.\nTéléphone : ${f.phone.value.trim()}`);
+});
+
+$('#contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!valider(f, $('#contact-error'))) return;
+    openWhatsApp(
+`Bonjour AutoTechZone,
+Sujet : ${f.subject.value}
+
+${f.message.value.trim()}
+
+${f.name.value.trim()} — ${f.phone.value.trim()}${f.email.value.trim() ? ` — ${f.email.value.trim()}` : ''}`);
+    f.reset();
+});
+
+
+/* ==================================================================
+   AVIS CLIENTS
+   Pour publier un avis reçu (Netlify › Forms › avis), ajoutez une ligne :
+   { nom: 'Prénom', note: 5, texte: 'Commentaire du client', achat: 'Produit' },
+   N'ajoutez que de vrais avis, avec l'accord du client.
+   ================================================================== */
+const AVIS = [
+];
+function renderAvis() {
+    const liste = $('#avis-liste');
+    $('#avis-vide').classList.toggle('hidden', AVIS.length > 0);
+    liste.innerHTML = AVIS.map(a => `<figure class="bg-white rounded-lg p-4 shadow-sm">
+        <div class="text-orange-400 mb-1" aria-label="${a.note} sur 5">${'<i class="fas fa-star"></i>'.repeat(a.note)}${'<i class="far fa-star"></i>'.repeat(5 - a.note)}</div>
+        <blockquote class="text-gray-700">${esc(a.texte)}</blockquote>
+        <figcaption class="text-sm text-gray-500 mt-2">— ${esc(a.nom)}${a.achat ? ' · ' + esc(a.achat) : ''}</figcaption></figure>`).join('');
+}
+function esc(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+renderAvis();
+const etoiles = [...document.querySelectorAll('#avis-etoiles input')];
+function peindreEtoiles(n) { etoiles.forEach((r, i) => { const ic = r.nextElementSibling; ic.classList.toggle('text-orange-400', i < n); ic.classList.toggle('text-gray-300', i >= n); }); }
+etoiles.forEach((r, i) => {
+    r.addEventListener('change', () => peindreEtoiles(i + 1));
+    r.parentElement.addEventListener('mouseenter', () => peindreEtoiles(i + 1));
+});
+$('#avis-etoiles').addEventListener('mouseleave', () => peindreEtoiles(Number(($('#avis-etoiles input:checked') || {}).value || 0)));
+$('#avis-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const noteOk = !!f.querySelector('input[name="note"]:checked');
+    const champsOk = f.nom.value.trim() && f.avis.value.trim();
+    $('#avis-error').classList.toggle('hidden', !!(noteOk && champsOk));
+    if (!noteOk || !champsOk) return;
+    try {
+        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+        if (!r.ok) throw new Error(r.status);
+        f.reset(); peindreEtoiles(0);
+        $('#avis-merci').classList.remove('hidden');
+    } catch (err) {
+        // Secours : si le formulaire en ligne ne répond pas, l'avis part sur WhatsApp
+        const note = f.querySelector('input[name="note"]:checked').value;
+        openWhatsApp(`Bonjour AutoTechZone, voici mon avis :
+Note : ${note}/5
+${f.avis.value.trim()}
+— ${f.nom.value.trim()}${f.achat.value.trim() ? ' (' + f.achat.value.trim() + ')' : ''}${f.publication.checked ? '\nJ\'accepte que mon avis soit publié sur le site.' : ''}`);
+        f.reset(); peindreEtoiles(0);
+        $('#avis-merci').classList.remove('hidden');
+    }
+});
+
+/* ==================================================================
+   DIVERS
+   ================================================================== */
+// Menu mobile
+const menuBtn = $('#mobile-menu-button');
+menuBtn.addEventListener('click', () => {
+    const menu = $('#mobile-menu');
+    menu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+});
+// Ferme le menu mobile après un clic sur un lien
+$('#mobile-menu').addEventListener('click', (e) => {
+    if (e.target.closest('a')) { $('#mobile-menu').classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }
+});
+
+$('#year').textContent = new Date().getFullYear();
+
+renderFilters();
+renderProducts();
+renderCart();
+
+/* Anciens liens directs (catalogue Facebook / WhatsApp, publications) : autotechzonesn.com/#p-identifiant
+   -> ouvrent désormais la page détail du produit. #panier ouvre le panier. */
+function ouvrirProduitDepuisLien() {
+    if (location.hash === '#panier') { ouvrirPanier(); return; }
+    const m = location.hash.match(/^#p-(.+)$/);
+    if (!m) return;
+    const p = PRODUITS.find(x => x.id === decodeURIComponent(m[1]));
+    if (p) location.replace(lienProduit(p));
+}
+window.addEventListener('hashchange', ouvrirProduitDepuisLien);
+ouvrirProduitDepuisLien();
+
+/* Photos ajoutées depuis l'espace admin (/admin/) : elles complètent la galerie de chaque carte */
+fetch('/api/photos?all=1').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.photos) return;
+    let change = false;
+    PRODUITS.forEach(p => {
+        const extra = (d.photos[p.id] || []).map(x => x.url);
+        if (!extra.length) return;
+        const base = p.galerie ? p.galerie.slice() : (p.image ? [p.image] : []);
+        p.galerie = base.concat(extra);
+        if (!p.image) p.image = p.galerie[0];
+        change = true;
+    });
+    if (change) { renderProducts(); renderCart(); }
+}).catch(() => {});
+</script>
+</body>
+</html>
