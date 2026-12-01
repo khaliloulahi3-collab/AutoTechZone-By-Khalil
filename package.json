@@ -1,7 +1,7 @@
 {
   "name": "autotechzone",
   "private": true,
-  "description": "Site AutoTechZone By Khalil – fonctions Netlify pour les photos produits",
+  "description": "Site AutoTechZone – fonctions Netlify pour les photos produits",
   "dependencies": {
     "@netlify/blobs": "^8.1.0"
   }

@@ -1,4 +1,4 @@
-# AutoTechZone By Khalil – site autotechzonesn.com
+# AutoTechZone – site autotechzonesn.com
 
 Site statique publié sur Netlify depuis la branche `main` (chaque push = une publication, 15 crédits).
 

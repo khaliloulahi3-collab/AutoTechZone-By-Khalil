@@ -37,7 +37,7 @@
     /* ---------- Partage ---------- */
     document.addEventListener('click', async (ev) => {
         if (!ev.target.closest('#btn-partager')) return;
-        const data = { title: F.nom, text: F.nom + ' – AutoTechZone By Khalil', url: location.href };
+        const data = { title: F.nom, text: F.nom + ' – AutoTechZone', url: location.href };
         try {
             if (navigator.share) { await navigator.share(data); return; }
             await navigator.clipboard.writeText(location.href);
