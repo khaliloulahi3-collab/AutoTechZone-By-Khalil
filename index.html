@@ -541,6 +541,7 @@
 <div id="toast" class="toast fixed bottom-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none translate-y-4"></div>
 
 <script src="/catalogue.js"></script>
+<script src="/catalogue-live.js"></script>
 <script>
 /* ==================================================================
    CONFIGURATION — modifiez ici
@@ -592,7 +593,7 @@ const prixTexte = (p) => p.prix == null ? (p.categorie === 'surcommande' ? 'Devi
 const surDemande = (p) => p.prix == null || p.categorie === 'vehicules';
 const estSurCommande = (p) => p.categorie === 'surcommande';
 
-const lienProduit = (p) => `/produits/${p.id}/`;
+const lienProduit = (p) => ATZ.lien(p);
 
 function visuel(p) {
     if (p.galerie && p.galerie.length > 1) return `
@@ -670,7 +671,7 @@ Object.keys(panier).forEach(id => {
 });
 
 const sauver = () => store.set('atz-panier', panier);
-const lignes = () => Object.entries(panier).map(([id, qte]) => ({ p: PRODUITS.find(x => x.id === id), qte })).filter(l => l.p);
+const lignes = () => Object.entries(panier).map(([id, qte]) => ({ p: PRODUITS.find(x => x.id === id), qte })).filter(l => l.p && l.p.prix != null);
 const total = () => lignes().reduce((s, l) => s + l.p.prix * l.qte, 0);
 const nbArticles = () => lignes().reduce((s, l) => s + l.qte, 0);
 
@@ -902,19 +903,27 @@ function ouvrirProduitDepuisLien() {
 window.addEventListener('hashchange', ouvrirProduitDepuisLien);
 ouvrirProduitDepuisLien();
 
-/* Photos ajoutées depuis l'espace admin (/admin/) : elles complètent la galerie de chaque carte */
-fetch('/api/photos?all=1').then(r => r.ok ? r.json() : null).then(d => {
-    if (!d || !d.photos) return;
-    let change = false;
-    PRODUITS.forEach(p => {
-        const extra = (d.photos[p.id] || []).map(x => x.url);
+/* Espace admin (/admin/) : produits ajoutés / modifiés / supprimés et photos ajoutées.
+   Tout est relu à chaque visite, sans republier le site. */
+const PRODUITS_ORIGINE = PRODUITS.map(p => Object.assign({}, p));
+let modifsCatalogue = { produits: {} }, photosAjoutees = {};
+function recalculerCatalogue() {
+    const liste = ATZ.appliquer(PRODUITS_ORIGINE, modifsCatalogue);
+    liste.forEach(p => {
+        const extra = (photosAjoutees[p.id] || []).map(x => x.url);
         if (!extra.length) return;
         const base = p.galerie ? p.galerie.slice() : (p.image ? [p.image] : []);
         p.galerie = base.concat(extra);
         if (!p.image) p.image = p.galerie[0];
-        change = true;
     });
-    if (change) { renderProducts(); renderCart(); }
+    PRODUITS.splice(0, PRODUITS.length, ...liste);
+    if (filtreActif !== 'tous' && !PRODUITS.some(p => p.categorie === filtreActif)) filtreActif = 'tous';
+    renderFilters(); renderProducts(); renderCart();
+}
+ATZ.charger().then(m => { modifsCatalogue = m; if (Object.keys(m.produits).length) recalculerCatalogue(); });
+fetch('/api/photos?all=1').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d || !d.photos) return;
+    photosAjoutees = d.photos; recalculerCatalogue();
 }).catch(() => {});
 </script>
 </body>

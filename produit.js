@@ -3,6 +3,7 @@
 (function () {
     'use strict';
     const F = window.FICHE || {};
+    if (F.dynamique) F.id = new URLSearchParams(location.search).get('id') || '';
     const $ = (s) => document.querySelector(s);
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -23,8 +24,8 @@
         clearTimeout(toast._t);
         toast._t = setTimeout(() => t.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'), 3500);
     }
-    const btnAjout = $('#btn-ajouter');
-    if (btnAjout) btnAjout.addEventListener('click', () => {
+    document.addEventListener('click', (ev) => {
+        if (!ev.target.closest('#btn-ajouter')) return;
         const panier = store.get('atz-panier', {}) || {};
         panier[F.id] = (Number(panier[F.id]) || 0) + 1;
         store.set('atz-panier', panier);
@@ -34,8 +35,8 @@
     majCompteur();
 
     /* ---------- Partage ---------- */
-    const btnPartage = $('#btn-partager');
-    if (btnPartage) btnPartage.addEventListener('click', async () => {
+    document.addEventListener('click', async (ev) => {
+        if (!ev.target.closest('#btn-partager')) return;
         const data = { title: F.nom, text: F.nom + ' – AutoTechZone By Khalil', url: location.href };
         try {
             if (navigator.share) { await navigator.share(data); return; }
@@ -121,7 +122,7 @@
     initGalerie();
 
     /* Photos ajoutées depuis l'espace admin */
-    fetch('/api/photos?id=' + encodeURIComponent(F.id)).then(r => r.ok ? r.json() : null).then(d => {
+    if (F.id) fetch('/api/photos?id=' + encodeURIComponent(F.id)).then(r => r.ok ? r.json() : null).then(d => {
         const extra = (d && d.photos ? d.photos : []).map(p => p.url);
         if (!extra.length) return;
         // Pour un service, les photos ajoutées remplacent l'image d'illustration
@@ -129,4 +130,76 @@
         initGalerie();
         const n = $('#nb-photos'); if (n) n.textContent = photos.length > 1 ? `${photos.length} photos` : '';
     }).catch(() => {});
+
+    /* ---------- Modifications faites depuis l'espace admin (nom, prix, description, ajout, suppression) ---------- */
+    if (F.type !== 'produit' || !window.ATZ) return;
+    const WA = (typeof WHATSAPP !== 'undefined') ? WHATSAPP : '221768583333';
+    const CATS = (typeof CATEGORIES !== 'undefined') ? CATEGORIES : {};
+    const ICO = (typeof ICONES !== 'undefined') ? ICONES : {};
+    const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+    const fcfa = (n) => Number(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' FCFA';
+    const prixTxt = (p) => (p.prix == null || p.categorie === 'surcommande') ? (p.categorie === 'surcommande' ? 'Sur devis' : 'Prix sur demande') : (p.aPartirDe ? 'À partir de ' : '') + fcfa(p.prix);
+    const btnVert = 'flex-1 text-center bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-lg font-bold';
+
+    function infos(p, nbPhotos) {
+        const veh = p.categorie === 'vehicules', sc = p.categorie === 'surcommande';
+        const surDemande = p.prix == null || veh;
+        const points = String(p.description || '').split(/ · |\n+/).map(x => x.trim()).filter(x => x && !/^faites défiler/i.test(x));
+        let actions;
+        if (veh && p.prix != null) actions = `<a href="${wa(`Bonjour, je suis intéressé(e) par le véhicule ${p.nom} à ${fcfa(p.prix)}. Est-il toujours disponible ? Peut-on organiser une visite ?`)}" target="_blank" rel="noopener" class="${btnVert}"><i class="fab fa-whatsapp" aria-hidden="true"></i> Demander une visite</a>`;
+        else if (surDemande) actions = `<a href="${wa(sc ? `Bonjour, je souhaite un devis pour : ${p.nom}.\nMon besoin : ` : `Bonjour, je souhaite connaître le prix et la disponibilité de : ${p.nom}.`)}" target="_blank" rel="noopener" class="${btnVert}"><i class="fab fa-whatsapp" aria-hidden="true"></i> ${sc ? 'Demander un devis' : 'Demander le prix'}</a>`;
+        else actions = `<button type="button" id="btn-ajouter" class="flex-1 bg-blue-900 hover:bg-blue-800 text-white px-5 py-3 rounded-lg font-bold"><i class="fas fa-cart-plus mr-1" aria-hidden="true"></i> Ajouter au panier</button>
+            <a href="${wa(`Bonjour, je souhaite commander : ${p.nom} (${prixTxt(p)}).`)}" target="_blank" rel="noopener" class="${btnVert}"><i class="fab fa-whatsapp" aria-hidden="true"></i> Commander sur WhatsApp</a>`;
+        const chip = (ic, t) => `<span class="bg-blue-50 text-blue-900 rounded-full px-3 py-1"><i class="fas ${ic} mr-1" aria-hidden="true"></i> ${t}</span>`;
+        const chips = (veh ? '' : chip('fa-truck', 'Livraison à Dakar et partout au Sénégal')) + chip('fa-mobile-alt', 'Wave · Orange Money · Mixx by Yas · Espèces') + (sc ? chip('fa-file-invoice', 'Devis gratuit · délai selon disponibilité') : '');
+        const badge = p.badge ? `<span class="inline-block ${p.badge === 'Promo' ? 'bg-red-500' : 'bg-orange-500'} text-white text-xs font-bold px-2 py-1 rounded mb-2">${esc(p.badge)}</span>` : '';
+        return `${badge}
+<p class="text-xs uppercase tracking-wide text-gray-500 mb-1">${esc(CATS[p.categorie] || '')} <span id="nb-photos" class="normal-case">${nbPhotos > 1 ? '· ' + nbPhotos + ' photos' : ''}</span></p>
+<h1 class="text-2xl md:text-4xl font-bold mb-3">${esc(p.nom)}</h1>
+<p class="text-2xl md:text-3xl font-bold ${p.prix == null ? 'text-orange-600' : 'text-blue-900'} mb-5">${esc(prixTxt(p))}</p>
+<ul class="space-y-2 mb-6 text-gray-700">${points.map(x => `<li class="flex gap-2"><i class="fas fa-check text-green-600 mt-1" aria-hidden="true"></i><span>${esc(x)}</span></li>`).join('')}</ul>
+<div class="flex flex-col sm:flex-row gap-3 mb-4">${actions}</div>
+<div class="flex flex-wrap gap-2 text-xs mb-5">${chips}</div>
+<div class="flex flex-wrap gap-4 text-sm">
+<button type="button" id="btn-partager" class="text-blue-900 font-semibold hover:underline"><i class="fas fa-share-alt" aria-hidden="true"></i> Partager ce produit</button>
+<a href="${wa(`Bonjour, j'ai une question sur : ${p.nom}.`)}" target="_blank" rel="noopener" class="text-green-700 font-semibold hover:underline"><i class="fab fa-whatsapp" aria-hidden="true"></i> Poser une question</a>
+</div>`;
+    }
+    function afficherInfos(p) {
+        const zone = $('#fiche-infos'); if (!zone) return;
+        F.nom = p.nom;
+        zone.innerHTML = infos(p, photos.length);
+        document.title = `${p.nom} – ${prixTxt(p)} | AutoTechZone Dakar`;
+        const ariane = $('#ariane-nom'); if (ariane) ariane.textContent = p.nom;
+        if (main) main.alt = p.nom;
+    }
+    function indisponible(titre, texte) {
+        const zone = $('#fiche-infos'); if (!zone) return;
+        zone.innerHTML = `<h1 class="text-2xl md:text-3xl font-bold mb-3">${esc(titre)}</h1>
+<p class="text-gray-700 mb-5">${esc(texte)}</p>
+<div class="flex flex-col sm:flex-row gap-3"><a href="/#produits" class="flex-1 text-center bg-blue-900 hover:bg-blue-800 text-white px-5 py-3 rounded-lg font-bold">Voir le catalogue</a>
+<a href="${wa('Bonjour, je recherche : ')}" target="_blank" rel="noopener" class="${btnVert}"><i class="fab fa-whatsapp" aria-hidden="true"></i> Nous écrire</a></div>`;
+        document.title = titre + ' | AutoTechZone Dakar';
+    }
+    function mini(q) {
+        const im = q.image ? `<img src="${esc(q.image)}" alt="" class="w-full h-32 object-cover" loading="lazy">`
+            : `<div class="h-32 bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center"><i class="fas ${q.icone || ICO[q.categorie] || 'fa-box'} text-3xl text-orange-400" aria-hidden="true"></i></div>`;
+        return `<a href="${ATZ.lien(q)}" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block">${im}<div class="p-3"><p class="font-semibold text-sm leading-tight">${esc(q.nom)}</p><p class="text-orange-600 text-sm font-bold mt-1">${esc(prixTxt(q))}</p></div></a>`;
+    }
+
+    ATZ.charger().then(m => {
+        if (F.dynamique) {
+            const liste = ATZ.appliquer(typeof PRODUITS !== 'undefined' ? PRODUITS : [], m);
+            const p = liste.find(x => x.id === F.id);
+            if (!p) { indisponible('Produit introuvable', 'Ce produit n’existe pas ou n’est plus disponible.'); $('#galerie-vide') && initGalerie(); return; }
+            afficherInfos(p);
+            const grille = $('#autres-grille');
+            if (grille) grille.innerHTML = liste.filter(x => x.id !== p.id && x.categorie === p.categorie).concat(liste.filter(x => x.categorie !== p.categorie && x.categorie !== 'vehicules')).slice(0, 4).map(mini).join('');
+            return;
+        }
+        const mm = m.produits[F.id];
+        if (!mm) return;
+        if (mm.supprime) { indisponible('Produit plus disponible', 'Ce produit n’est plus proposé. Découvrez nos autres produits ou écrivez-nous : nous pouvons le trouver pour vous.'); return; }
+        if (F.produit) afficherInfos(ATZ.fusionner(F.produit, mm));
+    });
 })();

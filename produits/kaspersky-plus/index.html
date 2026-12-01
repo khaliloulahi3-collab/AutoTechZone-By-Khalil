@@ -32,7 +32,7 @@
 </header>
 <main>
 <section class="py-6 md:py-10"><div class="container mx-auto px-4 max-w-6xl">
-<nav class="text-sm text-gray-500 mb-4" aria-label="Fil d’Ariane"><a href="/" class="hover:underline">Accueil</a> › <a href="/ordinateurs-dakar/" class="hover:underline">Ordinateurs</a> › <span class="text-gray-700">Antivirus Kaspersky</span></nav>
+<nav class="text-sm text-gray-500 mb-4" aria-label="Fil d’Ariane"><a href="/" class="hover:underline">Accueil</a> › <a href="/ordinateurs-dakar/" class="hover:underline">Ordinateurs</a> › <span id="ariane-nom" class="text-gray-700">Antivirus Kaspersky</span></nav>
 <div class="grid md:grid-cols-2 gap-8 items-start">
 <div>
 <div class="relative bg-white rounded-xl shadow overflow-hidden">
@@ -45,7 +45,7 @@
 </div>
 <div id="galerie-vignettes" class="hidden flex gap-2 overflow-x-auto py-3 px-1"></div>
 </div>
-<div>
+<div id="fiche-infos">
 <span class="inline-block bg-red-500 text-white text-xs font-bold px-2 py-1 rounded mb-2">Promo</span>
 <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Informatique <span id="nb-photos" class="normal-case"></span></p>
 <h1 class="text-2xl md:text-4xl font-bold mb-3">Antivirus Kaspersky</h1>
@@ -62,7 +62,7 @@
 </div></section>
 <section class="py-10 bg-white border-t"><div class="container mx-auto px-4 max-w-6xl">
 <h2 class="text-2xl font-bold mb-6">Vous aimerez aussi</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><a href="/produits/hp-elitebook-x360-1030-g3/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/hp-elitebook-x360-1030-g3.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">HP EliteBook x360 1030 G3</p><p class="text-orange-600 text-sm font-bold mt-1">225 000 FCFA</p></div></a><a href="/produits/lenovo-thinkpad-x280/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/lenovo-thinkpad-x280.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Lenovo ThinkPad X280</p><p class="text-orange-600 text-sm font-bold mt-1">160 000 FCFA</p></div></a><a href="/produits/hp-elitebook-14/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/hp-elitebook-14.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">HP EliteBook 14&quot;</p><p class="text-orange-600 text-sm font-bold mt-1">À partir de 160 000 FCFA</p></div></a><a href="/produits/dell-latitude-14/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/dell-latitude-14.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Dell Latitude 14&quot;</p><p class="text-orange-600 text-sm font-bold mt-1">À partir de 155 000 FCFA</p></div></a></div>
+<div id="autres-grille" class="grid grid-cols-2 lg:grid-cols-4 gap-4"><a href="/produits/hp-elitebook-x360-1030-g3/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/hp-elitebook-x360-1030-g3.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">HP EliteBook x360 1030 G3</p><p class="text-orange-600 text-sm font-bold mt-1">225 000 FCFA</p></div></a><a href="/produits/lenovo-thinkpad-x280/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/lenovo-thinkpad-x280.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Lenovo ThinkPad X280</p><p class="text-orange-600 text-sm font-bold mt-1">160 000 FCFA</p></div></a><a href="/produits/hp-elitebook-14/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/hp-elitebook-14.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">HP EliteBook 14&quot;</p><p class="text-orange-600 text-sm font-bold mt-1">À partir de 160 000 FCFA</p></div></a><a href="/produits/dell-latitude-14/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/dell-latitude-14.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Dell Latitude 14&quot;</p><p class="text-orange-600 text-sm font-bold mt-1">À partir de 155 000 FCFA</p></div></a></div>
 <p class="mt-6"><a href="/#produits" class="text-orange-600 font-semibold hover:underline"><i class="fas fa-arrow-left text-xs" aria-hidden="true"></i> Voir tout le catalogue</a></p>
 </div></section>
 </main>
@@ -82,7 +82,9 @@
 </div>
 <p class="text-center text-gray-500 text-sm mt-8">© 2026 AutoTechZone By Khalil</p>
 </footer>
-<script>window.FICHE = {"type": "produit", "id": "kaspersky-plus", "nom": "Antivirus Kaspersky", "photos": ["/images/kaspersky-antivirus.jpg"], "illustration": false};</script>
+<script>window.FICHE = {"type": "produit", "id": "kaspersky-plus", "nom": "Antivirus Kaspersky", "photos": ["/images/kaspersky-antivirus.jpg"], "illustration": false, "produit": {"id": "kaspersky-plus", "categorie": "informatique", "nom": "Antivirus Kaspersky", "badge": "Promo", "icone": "fa-shield-alt", "description": "Protection antivirus en temps réel contre virus, logiciels espions et sites frauduleux · Licence 1 an · Installation possible", "prix": 14000, "image": "images/kaspersky-antivirus.jpg"}};</script>
+<script src="/catalogue.js"></script>
+<script src="/catalogue-live.js"></script>
 <script src="/produit.js"></script>
 </body>
 </html>

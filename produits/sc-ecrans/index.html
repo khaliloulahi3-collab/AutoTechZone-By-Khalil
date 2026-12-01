@@ -32,7 +32,7 @@
 </header>
 <main>
 <section class="py-6 md:py-10"><div class="container mx-auto px-4 max-w-6xl">
-<nav class="text-sm text-gray-500 mb-4" aria-label="Fil d’Ariane"><a href="/" class="hover:underline">Accueil</a> › <a href="/equipement-bureau-dakar/" class="hover:underline">Bureau &amp; commerce</a> › <span class="text-gray-700">Écrans PC (bureautique, gaming, 4K)</span></nav>
+<nav class="text-sm text-gray-500 mb-4" aria-label="Fil d’Ariane"><a href="/" class="hover:underline">Accueil</a> › <a href="/equipement-bureau-dakar/" class="hover:underline">Bureau &amp; commerce</a> › <span id="ariane-nom" class="text-gray-700">Écrans PC (bureautique, gaming, 4K)</span></nav>
 <div class="grid md:grid-cols-2 gap-8 items-start">
 <div>
 <div class="relative bg-white rounded-xl shadow overflow-hidden">
@@ -45,7 +45,7 @@
 </div>
 <div id="galerie-vignettes" class="hidden flex gap-2 overflow-x-auto py-3 px-1"></div>
 </div>
-<div>
+<div id="fiche-infos">
 
 <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Sur commande <span id="nb-photos" class="normal-case"></span></p>
 <h1 class="text-2xl md:text-4xl font-bold mb-3">Écrans PC (bureautique, gaming, 4K)</h1>
@@ -62,7 +62,7 @@
 </div></section>
 <section class="py-10 bg-white border-t"><div class="container mx-auto px-4 max-w-6xl">
 <h2 class="text-2xl font-bold mb-6">Vous aimerez aussi</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><a href="/produits/sc-videosurveillance/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/videosurveillance.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Vidéosurveillance (caméras, DVR/NVR)</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a><a href="/produits/sc-reseau/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/reseau.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Réseau &amp; Wi-Fi professionnel</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a><a href="/produits/sc-ssd/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/ssd.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">SSD externes &amp; stockage</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a><a href="/produits/sc-projecteurs/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/projecteurs.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Vidéoprojecteurs &amp; écrans de projection</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a></div>
+<div id="autres-grille" class="grid grid-cols-2 lg:grid-cols-4 gap-4"><a href="/produits/sc-videosurveillance/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/videosurveillance.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Vidéosurveillance (caméras, DVR/NVR)</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a><a href="/produits/sc-reseau/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/reseau.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Réseau &amp; Wi-Fi professionnel</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a><a href="/produits/sc-ssd/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/ssd.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">SSD externes &amp; stockage</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a><a href="/produits/sc-projecteurs/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/affiches/projecteurs.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Vidéoprojecteurs &amp; écrans de projection</p><p class="text-orange-600 text-sm font-bold mt-1">Sur devis</p></div></a></div>
 <p class="mt-6"><a href="/#produits" class="text-orange-600 font-semibold hover:underline"><i class="fas fa-arrow-left text-xs" aria-hidden="true"></i> Voir tout le catalogue</a></p>
 </div></section>
 </main>
@@ -82,7 +82,9 @@
 </div>
 <p class="text-center text-gray-500 text-sm mt-8">© 2026 AutoTechZone By Khalil</p>
 </footer>
-<script>window.FICHE = {"type": "produit", "id": "sc-ecrans", "nom": "Écrans PC (bureautique, gaming, 4K)", "photos": ["/images/affiches/ecrans.jpg"], "illustration": false};</script>
+<script>window.FICHE = {"type": "produit", "id": "sc-ecrans", "nom": "Écrans PC (bureautique, gaming, 4K)", "photos": ["/images/affiches/ecrans.jpg"], "illustration": false, "produit": {"id": "sc-ecrans", "categorie": "surcommande", "nom": "Écrans PC (bureautique, gaming, 4K)", "badge": "", "icone": "fa-desktop", "description": "Écrans 19\" à 27\", incurvés, gaming 144 Hz et plus, 4K · Câbles HDMI/DisplayPort et supports", "prix": null, "image": null}};</script>
+<script src="/catalogue.js"></script>
+<script src="/catalogue-live.js"></script>
 <script src="/produit.js"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@
 </header>
 <main>
 <section class="py-6 md:py-10"><div class="container mx-auto px-4 max-w-6xl">
-<nav class="text-sm text-gray-500 mb-4" aria-label="Fil d’Ariane"><a href="/" class="hover:underline">Accueil</a> › <a href="/reseau-wifi-dakar/" class="hover:underline">Réseau &amp; Wi-Fi</a> › <span class="text-gray-700">Câble réseau Cat6 UTP 100 m (extérieur)</span></nav>
+<nav class="text-sm text-gray-500 mb-4" aria-label="Fil d’Ariane"><a href="/" class="hover:underline">Accueil</a> › <a href="/reseau-wifi-dakar/" class="hover:underline">Réseau &amp; Wi-Fi</a> › <span id="ariane-nom" class="text-gray-700">Câble réseau Cat6 UTP 100 m (extérieur)</span></nav>
 <div class="grid md:grid-cols-2 gap-8 items-start">
 <div>
 <div class="relative bg-white rounded-xl shadow overflow-hidden">
@@ -45,7 +45,7 @@
 </div>
 <div id="galerie-vignettes" class="hidden flex gap-2 overflow-x-auto py-3 px-1"></div>
 </div>
-<div>
+<div id="fiche-infos">
 
 <p class="text-xs uppercase tracking-wide text-gray-500 mb-1">Accessoires <span id="nb-photos" class="normal-case"></span></p>
 <h1 class="text-2xl md:text-4xl font-bold mb-3">Câble réseau Cat6 UTP 100 m (extérieur)</h1>
@@ -62,7 +62,7 @@
 </div></section>
 <section class="py-10 bg-white border-t"><div class="container mx-auto px-4 max-w-6xl">
 <h2 class="text-2xl font-bold mb-6">Vous aimerez aussi</h2>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4"><a href="/produits/oraimo-freepods-3/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/oraimo-freepods-3.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Écouteurs Oraimo FreePods 3</p><p class="text-orange-600 text-sm font-bold mt-1">12 500 FCFA</p></div></a><a href="/produits/oraimo-ecouteurs/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/oraimo-ecouteurs-sans-fil.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Écouteurs sans fil Oraimo</p><p class="text-orange-600 text-sm font-bold mt-1">9 000 FCFA</p></div></a><a href="/produits/logitech-m220/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/logitech-m220-silent.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Souris sans fil Logitech M220 Silent</p><p class="text-orange-600 text-sm font-bold mt-1">9 500 FCFA</p></div></a><a href="/produits/chargeurs-batteries/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/chargeurs-batteries.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Chargeurs &amp; batteries pour portables</p><p class="text-orange-600 text-sm font-bold mt-1">À partir de 9 000 FCFA</p></div></a></div>
+<div id="autres-grille" class="grid grid-cols-2 lg:grid-cols-4 gap-4"><a href="/produits/oraimo-freepods-3/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/oraimo-freepods-3.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Écouteurs Oraimo FreePods 3</p><p class="text-orange-600 text-sm font-bold mt-1">12 500 FCFA</p></div></a><a href="/produits/oraimo-ecouteurs/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/oraimo-ecouteurs-sans-fil.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Écouteurs sans fil Oraimo</p><p class="text-orange-600 text-sm font-bold mt-1">9 000 FCFA</p></div></a><a href="/produits/logitech-m220/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/logitech-m220-silent.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Souris sans fil Logitech M220 Silent</p><p class="text-orange-600 text-sm font-bold mt-1">9 500 FCFA</p></div></a><a href="/produits/chargeurs-batteries/" class="bg-gray-50 rounded-lg shadow-sm overflow-hidden hover:shadow-md transition block"><img src="/images/chargeurs-batteries.jpg" alt="" class="w-full h-32 object-cover" loading="lazy"><div class="p-3"><p class="font-semibold text-sm leading-tight">Chargeurs &amp; batteries pour portables</p><p class="text-orange-600 text-sm font-bold mt-1">À partir de 9 000 FCFA</p></div></a></div>
 <p class="mt-6"><a href="/#produits" class="text-orange-600 font-semibold hover:underline"><i class="fas fa-arrow-left text-xs" aria-hidden="true"></i> Voir tout le catalogue</a></p>
 </div></section>
 </main>
@@ -82,7 +82,9 @@
 </div>
 <p class="text-center text-gray-500 text-sm mt-8">© 2026 AutoTechZone By Khalil</p>
 </footer>
-<script>window.FICHE = {"type": "produit", "id": "cable-cat6-100m", "nom": "Câble réseau Cat6 UTP 100 m (extérieur)", "photos": ["/images/cable-cat6-utp-100m.jpg"], "illustration": false};</script>
+<script>window.FICHE = {"type": "produit", "id": "cable-cat6-100m", "nom": "Câble réseau Cat6 UTP 100 m (extérieur)", "photos": ["/images/cable-cat6-utp-100m.jpg"], "illustration": false, "produit": {"id": "cable-cat6-100m", "categorie": "accessoires", "nom": "Câble réseau Cat6 UTP 100 m (extérieur)", "badge": "", "icone": "fa-network-wired", "description": "Rouleau de câble Ethernet Cat6 UTP de 100 m, gaine extérieure · Haut débit · Connecteurs RJ45 disponibles sur demande", "prix": 17000, "image": "images/cable-cat6-utp-100m.jpg"}};</script>
+<script src="/catalogue.js"></script>
+<script src="/catalogue-live.js"></script>
 <script src="/produit.js"></script>
 </body>
 </html>

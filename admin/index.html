@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Espace admin – Photos des produits | AutoTechZone</title>
+<title>Espace admin – Produits et photos | AutoTechZone</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -19,7 +19,7 @@
 <main class="max-w-5xl mx-auto px-4 py-8">
   <!-- Connexion -->
   <section id="ecran-connexion" class="max-w-md mx-auto bg-white rounded-xl shadow p-6">
-    <h1 class="text-2xl font-bold mb-2">Photos des produits</h1>
+    <h1 class="text-2xl font-bold mb-2">Espace admin</h1>
     <p class="text-gray-600 mb-5">Entrez le mot de passe admin que vous avez choisi dans Netlify (variable <code class="bg-gray-100 px-1 rounded">ADMIN_PASSWORD</code>).</p>
     <form id="form-connexion" class="space-y-4">
       <label class="block"><span class="font-semibold">Mot de passe</span>
@@ -27,6 +27,62 @@
       <p id="erreur-connexion" class="hidden text-red-600 text-sm"></p>
       <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold">Se connecter</button>
     </form>
+  </section>
+
+  <div id="onglets" class="hidden flex gap-2 mb-6" role="tablist">
+    <button type="button" data-onglet="produits" role="tab" class="onglet px-4 py-2 rounded-lg font-semibold"><i class="fas fa-box" aria-hidden="true"></i> Produits</button>
+    <button type="button" data-onglet="photos" role="tab" class="onglet px-4 py-2 rounded-lg font-semibold"><i class="fas fa-camera" aria-hidden="true"></i> Photos</button>
+  </div>
+
+  <!-- Gestion des produits -->
+  <section id="ecran-produits" class="hidden">
+    <div class="flex flex-wrap justify-between items-end gap-3 mb-4">
+      <div>
+        <h1 class="text-2xl font-bold mb-1">Produits</h1>
+        <p class="text-gray-600">Ajoutez, modifiez ou retirez des produits. Les changements sont visibles tout de suite sur le site, sans republier.</p>
+      </div>
+      <button type="button" id="btn-nouveau" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold"><i class="fas fa-plus" aria-hidden="true"></i> Ajouter un produit</button>
+    </div>
+    <input type="search" id="recherche" placeholder="Rechercher un produit…" class="w-full mb-4 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <div id="liste-produits" class="bg-white rounded-xl shadow divide-y"></div>
+
+    <!-- Formulaire produit -->
+    <div id="fenetre-produit" class="hidden fixed inset-0 bg-black/50 z-40 flex items-start md:items-center justify-center p-3 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="titre-form">
+      <form id="form-produit" class="bg-white rounded-xl shadow-xl w-full max-w-2xl p-5 space-y-4 my-6">
+        <div class="flex justify-between items-start gap-3">
+          <h2 id="titre-form" class="text-xl font-bold">Produit</h2>
+          <button type="button" id="fermer-form" class="text-gray-500 hover:text-gray-800 text-xl" aria-label="Fermer"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <p id="etat-form" class="hidden text-sm rounded-lg px-3 py-2"></p>
+        <label class="block"><span class="font-semibold">Nom du produit *</span>
+          <input id="f-nom" required maxlength="120" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="block"><span class="font-semibold">Catégorie *</span>
+            <select id="f-categorie" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></select></label>
+          <label class="block"><span class="font-semibold">Badge</span>
+            <input id="f-badge" list="badges" maxlength="24" placeholder="Aucun" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <datalist id="badges"><option value="Nouveau"><option value="Promo"><option value="Top vente"><option value="Stock limité"><option value="Sur commande"></datalist></label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 items-end">
+          <label class="block"><span class="font-semibold">Prix (FCFA)</span>
+            <input id="f-prix" type="number" inputmode="numeric" min="0" step="1" placeholder="Vide = « Prix sur demande »" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+          <label class="flex items-center gap-2 pb-2"><input id="f-apartir" type="checkbox" class="w-5 h-5"> <span>Afficher « À partir de »</span></label>
+        </div>
+        <label class="block"><span class="font-semibold">Description</span>
+          <span class="block text-sm text-gray-500">Une caractéristique par ligne (ex. « 8 Go RAM », « SSD 256 Go »).</span>
+          <textarea id="f-description" rows="7" maxlength="2000" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea></label>
+        <p id="erreur-form" class="hidden text-red-600 text-sm"></p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button type="submit" id="btn-enregistrer" class="bg-blue-900 hover:bg-blue-800 text-white px-5 py-2 rounded-lg font-semibold"><i class="fas fa-save" aria-hidden="true"></i> Enregistrer</button>
+          <button type="button" id="btn-photos-produit" class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg font-semibold"><i class="fas fa-camera" aria-hidden="true"></i> Photos</button>
+          <a id="btn-voir" href="#" target="_blank" rel="noopener" class="bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg font-semibold"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Voir</a>
+          <span class="flex-1"></span>
+          <button type="button" id="btn-origine" class="hidden text-blue-900 hover:underline px-2 py-2 font-semibold"><i class="fas fa-undo" aria-hidden="true"></i> Version d'origine</button>
+          <button type="button" id="btn-retablir" class="hidden bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold"><i class="fas fa-eye" aria-hidden="true"></i> Remettre sur le site</button>
+          <button type="button" id="btn-supprimer" class="text-red-600 hover:bg-red-50 px-3 py-2 rounded-lg font-semibold"><i class="fas fa-trash" aria-hidden="true"></i> Supprimer</button>
+        </div>
+      </form>
+    </div>
   </section>
 
   <!-- Gestion des photos -->
@@ -66,6 +122,7 @@
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none transition-opacity"></div>
 
 <script src="/catalogue.js"></script>
+<script src="/catalogue-live.js"></script>
 <script src="/admin/admin.js"></script>
 </body>
 </html>

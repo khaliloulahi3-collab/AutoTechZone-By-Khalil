@@ -13,6 +13,9 @@
         format_non_accepte: 'Format non accepté (JPG, PNG ou WebP uniquement).',
         fichier_trop_lourd: 'Photo trop lourde.',
         trop_de_photos: 'Ce produit a déjà 40 photos ajoutées : supprimez-en avant d\'en ajouter.',
+        fiche_invalide: 'Le nom et la catégorie sont obligatoires.',
+        id_invalide: 'Produit introuvable.',
+        catalogue_trop_gros: 'Trop de modifications enregistrées : contactez votre prestataire.',
     };
     const msgErreur = (code) => ERREURS[code] || 'Une erreur est survenue (' + (code || 'inconnue') + '). Réessayez.';
 
@@ -39,12 +42,26 @@
             return false;
         }
     }
-    function afficherAdmin() {
+    async function afficherAdmin() {
         $('#ecran-connexion').classList.add('hidden');
-        $('#ecran-admin').classList.remove('hidden');
+        $('#onglets').classList.remove('hidden');
         $('#deconnexion').classList.remove('hidden');
-        remplirListe(); charger();
+        await chargerCatalogue();
+        let o = 'produits'; try { o = sessionStorage.getItem('atz-admin-onglet') || o; } catch { /* ignoré */ }
+        onglet(o);
     }
+    function onglet(nom) {
+        $('#ecran-produits').classList.toggle('hidden', nom !== 'produits');
+        $('#ecran-admin').classList.toggle('hidden', nom !== 'photos');
+        document.querySelectorAll('.onglet').forEach(b => {
+            const actif = b.dataset.onglet === nom;
+            b.className = 'onglet px-4 py-2 rounded-lg font-semibold ' + (actif ? 'bg-blue-900 text-white' : 'bg-white text-blue-900 hover:bg-blue-50');
+            b.setAttribute('aria-selected', actif);
+        });
+        try { sessionStorage.setItem('atz-admin-onglet', nom); } catch { /* ignoré */ }
+        if (nom === 'photos') { remplirListe(); charger(); }
+    }
+    document.querySelectorAll('.onglet').forEach(b => b.addEventListener('click', () => onglet(b.dataset.onglet)));
     $('#form-connexion').addEventListener('submit', async (e) => {
         e.preventDefault();
         $('#erreur-connexion').classList.add('hidden');
@@ -55,13 +72,15 @@
 
     /* ---------- Liste des produits ---------- */
     const ENTREES = [];
+    let ecouteSelect = false;
     function remplirListe() {
         const sel = $('#choix-produit');
-        if (sel.options.length) return;
+        const avant = sel.value;
+        sel.innerHTML = ''; ENTREES.length = 0;
         const groupes = {};
-        PRODUITS.forEach(p => {
+        LISTE.forEach(p => {
             const fixes = p.galerie ? p.galerie : (p.image ? [p.image] : []);
-            (groupes[CATEGORIES[p.categorie] || 'Autres'] = groupes[CATEGORIES[p.categorie] || 'Autres'] || []).push({ id: p.id, nom: p.nom, page: '/produits/' + p.id + '/', fixes });
+            (groupes[CATEGORIES[p.categorie] || 'Autres'] = groupes[CATEGORIES[p.categorie] || 'Autres'] || []).push({ id: p.id, nom: p.nom, page: ATZ.lien(p), fixes });
         });
         groupes['Services'] = SERVICES.map(s => ({ id: 'service-' + s.id, nom: s.nom, page: '/services/' + s.id + '/', fixes: [], illustration: s.image }));
         Object.entries(groupes).forEach(([g, items]) => {
@@ -69,8 +88,9 @@
             items.forEach(it => { ENTREES.push(it); const o = document.createElement('option'); o.value = it.id; o.textContent = it.nom; og.appendChild(o); });
             sel.appendChild(og);
         });
-        const dernier = (() => { try { return sessionStorage.getItem('atz-admin-produit'); } catch { return null; } })();
+        const dernier = avant || (() => { try { return sessionStorage.getItem('atz-admin-produit'); } catch { return null; } })();
         if (dernier && ENTREES.some(x => x.id === dernier)) sel.value = dernier;
+        if (ecouteSelect) return; ecouteSelect = true;
         sel.addEventListener('change', () => { try { sessionStorage.setItem('atz-admin-produit', sel.value); } catch { /* ignoré */ } charger(); });
     }
     const courant = () => ENTREES.find(x => x.id === $('#choix-produit').value);
@@ -158,6 +178,157 @@
         const input = $('#fichiers'); const dt = new DataTransfer();
         [...e.dataTransfer.files].filter(f => f.type.startsWith('image/')).forEach(f => dt.items.add(f));
         input.files = dt.files; input.dispatchEvent(new Event('change'));
+    });
+
+    /* ================= PRODUITS : ajout, modification, suppression ================= */
+    let MODIFS = { produits: {} };
+    let LISTE = PRODUITS.slice();
+    const ORIGINE = Object.fromEntries(PRODUITS.map(p => [p.id, p]));
+    const fcfa = (n) => Number(n).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' FCFA';
+    const prixTxt = (p) => (p.prix == null ? 'Prix sur demande' : (p.aPartirDe ? 'À partir de ' : '') + fcfa(p.prix));
+    const versTexte = (d) => String(d || '').split(' · ').join('\n');
+    const versLigne = (t) => String(t || '').split(/\n+/).map(x => x.trim()).filter(Boolean).join(' · ');
+
+    async function chargerCatalogue() {
+        try {
+            const r = await fetch('/api/catalogue', { cache: 'no-store' });
+            MODIFS = r.ok ? await r.json() : { produits: {} };
+            if (!MODIFS.produits) MODIFS.produits = {};
+        } catch { MODIFS = { produits: {} }; }
+        LISTE = ATZ.appliquer(PRODUITS, MODIFS);
+        listerProduits();
+    }
+
+    function etat(id) {
+        const m = MODIFS.produits[id];
+        if (!m) return null;
+        if (m.supprime) return ['Retiré du site', 'bg-red-100 text-red-700'];
+        if (m.nouveau) return ['Ajouté', 'bg-green-100 text-green-700'];
+        return ['Modifié', 'bg-orange-100 text-orange-700'];
+    }
+
+    function listerProduits() {
+        const q = ($('#recherche').value || '').toLowerCase().trim();
+        const retires = Object.entries(MODIFS.produits).filter(([id, m]) => m.supprime && ORIGINE[id]).map(([id]) => ATZ.fusionner(ORIGINE[id], MODIFS.produits[id]));
+        const tous = LISTE.concat(retires).filter(p => !q || (p.nom + ' ' + (CATEGORIES[p.categorie] || '')).toLowerCase().includes(q));
+        $('#liste-produits').innerHTML = tous.map(p => {
+            const e = etat(p.id);
+            return `<button type="button" data-editer="${esc(p.id)}" class="w-full text-left flex items-center gap-3 p-3 hover:bg-gray-50 ${e && e[0] === 'Retiré du site' ? 'opacity-60' : ''}">
+                ${p.image ? `<img src="${esc(p.image.startsWith('http') || p.image.startsWith('/') ? p.image : '/' + p.image)}" alt="" class="w-14 h-14 object-cover rounded" loading="lazy">` : `<span class="w-14 h-14 rounded bg-blue-900 flex items-center justify-center"><i class="fas ${p.icone || ICONES[p.categorie] || 'fa-box'} text-orange-400" aria-hidden="true"></i></span>`}
+                <span class="flex-1 min-w-0"><span class="block font-semibold truncate">${esc(p.nom)}</span>
+                <span class="block text-sm text-gray-500">${esc(CATEGORIES[p.categorie] || '')} · ${esc(prixTxt(p))}</span></span>
+                ${e ? `<span class="text-xs font-semibold px-2 py-1 rounded ${e[1]}">${e[0]}</span>` : ''}
+                <i class="fas fa-pen text-gray-400" aria-hidden="true"></i></button>`;
+        }).join('') || '<p class="p-4 text-gray-500">Aucun produit trouvé.</p>';
+    }
+    $('#recherche').addEventListener('input', listerProduits);
+
+    /* ---------- Formulaire ---------- */
+    let edite = null; // { id, nouveau }
+    const selCat = $('#f-categorie');
+    selCat.innerHTML = Object.entries(CATEGORIES).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
+
+    function ouvrirForm(id) {
+        const orig = id ? ORIGINE[id] : null;
+        const m = id ? MODIFS.produits[id] : null;
+        const p = id ? (orig ? ATZ.fusionner(orig, m) : ATZ.appliquer([], MODIFS).find(x => x.id === id)) : { nom: '', categorie: 'ordinateurs', prix: null, description: '', badge: 'Nouveau' };
+        edite = { id, nouveau: !orig };
+        $('#titre-form').textContent = id ? 'Modifier le produit' : 'Nouveau produit';
+        $('#f-nom').value = p.nom || '';
+        selCat.value = p.categorie in CATEGORIES ? p.categorie : Object.keys(CATEGORIES)[0];
+        $('#f-badge').value = p.badge || '';
+        $('#f-prix').value = p.prix == null ? '' : p.prix;
+        $('#f-apartir').checked = !!p.aPartirDe;
+        $('#f-description').value = versTexte(p.description);
+        $('#erreur-form').classList.add('hidden');
+        const retire = !!(m && m.supprime);
+        const info = $('#etat-form');
+        info.classList.toggle('hidden', !retire && !(m && !m.nouveau));
+        info.className = 'text-sm rounded-lg px-3 py-2 ' + (retire ? 'bg-red-50 text-red-700' : 'bg-orange-50 text-orange-800') + (retire || (m && !m.nouveau) ? '' : ' hidden');
+        info.textContent = retire ? 'Ce produit est retiré du site : les visiteurs ne le voient plus.' : 'Ce produit a été modifié depuis l’espace admin.';
+        $('#btn-origine').classList.toggle('hidden', !(orig && m && !m.supprime));
+        $('#btn-retablir').classList.toggle('hidden', !retire);
+        $('#btn-supprimer').classList.toggle('hidden', !id || retire);
+        $('#btn-photos-produit').classList.toggle('hidden', !id);
+        $('#btn-voir').classList.toggle('hidden', !id || retire);
+        if (id) $('#btn-voir').href = ATZ.lien(Object.assign({ id }, edite.nouveau ? { nouveau: true } : {}));
+        $('#fenetre-produit').classList.remove('hidden');
+        $('#f-nom').focus();
+    }
+    function fermerForm() { $('#fenetre-produit').classList.add('hidden'); edite = null; }
+    $('#fermer-form').addEventListener('click', fermerForm);
+    $('#fenetre-produit').addEventListener('click', (e) => { if (e.target.id === 'fenetre-produit') fermerForm(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && edite) fermerForm(); });
+    $('#liste-produits').addEventListener('click', (e) => { const b = e.target.closest('[data-editer]'); if (b) ouvrirForm(b.dataset.editer); });
+    $('#btn-nouveau').addEventListener('click', () => ouvrirForm(null));
+
+    async function enregistrer(id, fiche) {
+        const r = await fetch('/api/catalogue', {
+            method: 'PUT', cache: 'no-store',
+            headers: { Authorization: 'Bearer ' + mdp, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, fiche }),
+        });
+        let d = null; try { d = await r.json(); } catch { /* ignoré */ }
+        if (!r.ok) throw new Error((d && d.erreur) || 'http_' + r.status);
+        await chargerCatalogue();
+        return d;
+    }
+    function erreurForm(msg) { const p = $('#erreur-form'); p.textContent = msg; p.classList.remove('hidden'); }
+    const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'produit';
+
+    $('#form-produit').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nom = $('#f-nom').value.trim();
+        if (!nom) return erreurForm('Indiquez le nom du produit.');
+        const prixBrut = $('#f-prix').value.trim();
+        const prix = prixBrut === '' ? null : Math.round(Number(prixBrut));
+        if (prix !== null && (!Number.isFinite(prix) || prix < 0)) return erreurForm('Le prix doit être un nombre (en FCFA), sans espaces ni lettres.');
+        const v = { nom, categorie: selCat.value, badge: $('#f-badge').value.trim(), prix, aPartirDe: $('#f-apartir').checked, description: versLigne($('#f-description').value) };
+        const btn = $('#btn-enregistrer'); btn.disabled = true;
+        try {
+            let id = edite.id, fiche;
+            if (!id) {
+                id = slug(nom) + '-' + Date.now().toString(36).slice(-4);
+                fiche = Object.assign({ nouveau: true, cree: new Date().toISOString() }, v);
+            } else if (edite.nouveau) {
+                fiche = Object.assign({}, MODIFS.produits[id], v);
+            } else {
+                const o = ORIGINE[id]; fiche = {};
+                const norm = { nom: o.nom, categorie: o.categorie, badge: o.badge || '', prix: o.prix == null ? null : o.prix, aPartirDe: !!o.aPartirDe, description: o.description || '' };
+                Object.keys(v).forEach(k => { if (v[k] !== norm[k]) fiche[k] = v[k]; });
+                if (!Object.keys(fiche).length) fiche = null;
+            }
+            await enregistrer(id, fiche);
+            toast(edite.id ? 'Produit enregistré : déjà visible sur le site' : 'Produit ajouté : ajoutez-lui des photos');
+            if (!edite.id) { fermerForm(); ouvrirForm(id); } else fermerForm();
+        } catch (err) { erreurForm(msgErreur(err.message)); }
+        finally { btn.disabled = false; }
+    });
+
+    $('#btn-supprimer').addEventListener('click', async () => {
+        if (!edite || !edite.id) return;
+        const nom = $('#f-nom').value;
+        const msg = edite.nouveau ? `Supprimer définitivement « ${nom} » ? (Ses photos ajoutées restent dans l'onglet Photos.)` : `Retirer « ${nom} » du site ? Vous pourrez le remettre plus tard.`;
+        if (!confirm(msg)) return;
+        try {
+            await enregistrer(edite.id, edite.nouveau ? null : Object.assign({}, MODIFS.produits[edite.id], { supprime: true }));
+            toast(edite.nouveau ? 'Produit supprimé' : 'Produit retiré du site'); fermerForm();
+        } catch (err) { erreurForm(msgErreur(err.message)); }
+    });
+    $('#btn-retablir').addEventListener('click', async () => {
+        const m = Object.assign({}, MODIFS.produits[edite.id]); delete m.supprime;
+        try { await enregistrer(edite.id, Object.keys(m).length ? m : null); toast('Produit remis sur le site'); fermerForm(); }
+        catch (err) { erreurForm(msgErreur(err.message)); }
+    });
+    $('#btn-origine').addEventListener('click', async () => {
+        if (!confirm('Annuler toutes les modifications de ce produit et revenir à la version d’origine ?')) return;
+        try { await enregistrer(edite.id, null); toast('Version d’origine rétablie'); fermerForm(); }
+        catch (err) { erreurForm(msgErreur(err.message)); }
+    });
+    $('#btn-photos-produit').addEventListener('click', () => {
+        const id = edite.id; fermerForm();
+        try { sessionStorage.setItem('atz-admin-produit', id); } catch { /* ignoré */ }
+        onglet('photos'); $('#choix-produit').value = id; charger();
     });
 
     /* Reconnexion automatique pendant la session */
