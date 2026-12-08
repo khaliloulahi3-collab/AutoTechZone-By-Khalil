@@ -33,6 +33,7 @@
   <div id="onglets" class="hidden flex gap-2 mb-6" role="tablist">
     <button type="button" data-onglet="produits" role="tab" class="onglet px-4 py-2 rounded-lg font-semibold"><i class="fas fa-box" aria-hidden="true"></i> Produits</button>
     <button type="button" data-onglet="photos" role="tab" class="onglet px-4 py-2 rounded-lg font-semibold"><i class="fas fa-camera" aria-hidden="true"></i> Photos</button>
+    <button type="button" data-onglet="annonces" role="tab" class="onglet px-4 py-2 rounded-lg font-semibold"><i class="fas fa-bullhorn" aria-hidden="true"></i> Annonces <span id="badge-attente" class="hidden ml-1 bg-orange-500 text-white text-xs rounded-full px-2"></span></button>
   </div>
 
   <!-- Gestion des produits -->
@@ -118,6 +119,19 @@
       <p id="aucune-photo" class="hidden text-gray-500">Aucune photo pour le moment.</p>
     </div>
   </section>
+  <!-- Petites annonces : modération -->
+  <section id="ecran-annonces" class="hidden space-y-6">
+    <div id="alerte-google" class="hidden bg-yellow-50 border border-yellow-300 rounded-xl p-4 text-sm"><b>Connexion Google non activée.</b> Les visiteurs ne peuvent pas encore se connecter : ajoutez la variable <code>GOOGLE_CLIENT_ID</code> dans Netlify. Vous pouvez déjà créer des annonces pour vos commerçants ci-dessous.</div>
+    <div class="flex flex-wrap gap-2" id="sous-onglets">
+      <button type="button" data-vue="attente" class="vue px-3 py-1.5 rounded-lg font-semibold text-sm">À valider <span data-n="attente"></span></button>
+      <button type="button" data-vue="signalements" class="vue px-3 py-1.5 rounded-lg font-semibold text-sm">Signalements <span data-n="signalements"></span></button>
+      <button type="button" data-vue="toutes" class="vue px-3 py-1.5 rounded-lg font-semibold text-sm">Toutes les annonces <span data-n="toutes"></span></button>
+      <button type="button" data-vue="comptes" class="vue px-3 py-1.5 rounded-lg font-semibold text-sm">Vendeurs <span data-n="comptes"></span></button>
+      <button type="button" data-vue="ajouter" class="vue px-3 py-1.5 rounded-lg font-semibold text-sm"><i class="fas fa-plus" aria-hidden="true"></i> Annonce pour un commerçant</button>
+      <button type="button" id="btn-rafraichir" class="ml-auto px-3 py-1.5 rounded-lg text-sm bg-white text-blue-900 hover:bg-blue-50"><i class="fas fa-sync" aria-hidden="true"></i> Actualiser</button>
+    </div>
+    <div id="vue-contenu"></div>
+  </section>
 </main>
 
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none transition-opacity"></div>
@@ -125,5 +139,6 @@
 <script src="/catalogue.js"></script>
 <script src="/catalogue-live.js"></script>
 <script src="/admin/admin.js"></script>
+<script src="/admin/annonces-admin.js"></script>
 </body>
 </html>

@@ -41,4 +41,7 @@
   <url><loc>https://autotechzonesn.com/services/vtc/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://autotechzonesn.com/services/apres-vente/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://autotechzonesn.com/services/location-vehicules/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://autotechzonesn.com/annonces/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://autotechzonesn.com/conditions/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://autotechzonesn.com/confidentialite/</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

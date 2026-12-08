@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/images/logo/favicon-32.png"><link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+<title>Mes annonces | AutoTechZone</title>
+<meta name="description" content="Gérez vos petites annonces AutoTechZone.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Mes annonces | AutoTechZone">
+<meta property="og:description" content="Gérez vos petites annonces AutoTechZone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autotechzonesn.com/annonces/mon-compte/">
+<meta property="og:image" content="https://autotechzonesn.com/images/partage.jpg">
+<meta property="og:locale" content="fr_SN">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style>
+
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+<header class="bg-blue-900 text-white sticky top-0 z-30 shadow">
+<div class="container mx-auto px-4 py-3 flex justify-between items-center gap-3">
+<a href="/annonces/" class="flex items-center gap-2"><img src="/images/logo/logo-horizontal-blanc.svg" alt="AutoTechZone" class="h-10 md:h-12 w-auto" width="230" height="50"></a>
+<div class="flex items-center gap-3 sm:gap-4">
+<a href="/annonces/mon-compte/" id="lien-compte" class="flex items-center gap-2 hover:text-orange-400 text-sm font-semibold"><i class="fas fa-user-circle text-xl" aria-hidden="true"></i><span class="hidden sm:inline">Se connecter</span></a>
+<a href="/annonces/deposer/" class="bg-orange-500 hover:bg-orange-600 px-3 py-2 rounded-lg font-semibold text-sm whitespace-nowrap"><i class="fas fa-plus" aria-hidden="true"></i> <span class="hidden sm:inline">Déposer une annonce</span><span class="sm:hidden">Vendre</span></a>
+</div>
+</div>
+<nav class="bg-blue-800 text-sm" aria-label="Navigation"><div class="container mx-auto px-4 py-2 flex flex-wrap gap-x-5 gap-y-1"><a href="/" class="hover:text-orange-400">Boutique AutoTechZone</a><a href="/annonces/" class="hover:text-orange-400 font-semibold text-orange-300">Petites annonces</a><a href="/annonces/deposer/" class="hover:text-orange-400">Vendre</a><a href="/annonces/mon-compte/" class="hover:text-orange-400">Mes annonces</a><a href="/conditions/" class="hover:text-orange-400">Règles</a></div></nav>
+</header>
+<main class="flex-1">
+<section class="container mx-auto px-4 py-6 max-w-5xl">
+<div id="bloc-connexion" class="hidden bg-white rounded-xl shadow p-6 text-center max-w-lg mx-auto">
+<i class="fas fa-user-circle text-5xl text-blue-900" aria-hidden="true"></i>
+<p class="font-bold text-lg mt-3">Connectez-vous à votre compte</p>
+<p class="text-gray-600 text-sm mb-4">Pour publier et gérer vos annonces, utilisez votre compte Google.</p>
+<div id="google-btn" class="flex justify-center min-h-[44px]"></div>
+<p class="text-xs text-gray-500 mt-4">En continuant, vous acceptez les <a href="/conditions/" class="underline">conditions d'utilisation</a> et la <a href="/confidentialite/" class="underline">politique de confidentialité</a>.</p>
+</div>
+<div id="espace" class="hidden">
+<div class="bg-white rounded-xl shadow p-5 flex flex-wrap items-center gap-4">
+<img id="c-photo" src="" alt="" class="hidden w-14 h-14 rounded-full" referrerpolicy="no-referrer">
+<div class="flex-1 min-w-[12rem]"><p class="text-sm text-gray-500">Connecté</p><p id="c-nom" class="font-bold text-lg"></p><p id="c-badge" class="hidden text-sm text-blue-900"><i class="fas fa-check-circle text-orange-500" aria-hidden="true"></i> Vendeur vérifié</p></div>
+<button type="button" id="btn-profil" class="bg-gray-100 hover:bg-gray-200 px-3 py-2 rounded-lg font-semibold text-sm"><i class="fas fa-user-edit" aria-hidden="true"></i> Mon profil</button>
+<button type="button" id="btn-quitter" class="text-gray-600 hover:text-red-600 text-sm font-semibold"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> Se déconnecter</button>
+</div>
+<form id="form-profil" class="hidden bg-white rounded-xl shadow p-5 mt-3 grid sm:grid-cols-3 gap-3 items-end">
+<label class="block font-semibold text-sm">Nom affiché aux acheteurs<input id="p-nom" maxlength="60" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<label class="block font-semibold text-sm">WhatsApp par défaut<input id="p-whatsapp" type="tel" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<button class="bg-blue-900 text-white rounded-lg px-4 py-2 font-semibold">Enregistrer</button>
+</form>
+<div class="flex flex-wrap justify-between items-center gap-3 mt-6 mb-3"><h1 class="text-2xl font-bold">Mes annonces</h1><a href="/annonces/deposer/" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-semibold"><i class="fas fa-plus" aria-hidden="true"></i> Nouvelle annonce</a></div>
+<div id="mes-annonces" class="space-y-3"></div>
+<div id="aucune" class="hidden bg-white rounded-xl shadow p-8 text-center"><p class="font-semibold">Vous n'avez pas encore d'annonce.</p><a href="/annonces/deposer/" class="inline-block mt-3 bg-orange-500 text-white px-4 py-2 rounded-lg font-semibold">Publier ma première annonce</a></div>
+</div>
+</section>
+</main>
+<footer class="bg-gray-900 text-white py-8 mt-10">
+<div class="container mx-auto px-4 grid md:grid-cols-3 gap-6 text-sm">
+<div><p class="text-xl font-bold mb-2">AutoTech<span class="text-orange-400">Zone</span></p><p class="text-gray-400">Petites annonces gratuites au Sénégal.<br>Yoff, Dakar · WhatsApp <a class="hover:text-orange-400" href="https://wa.me/221768583333">76 858 33 33</a></p></div>
+<div><p class="font-bold mb-2">Annonces</p><ul class="space-y-1 text-gray-400"><li><a class="hover:text-orange-400" href="/annonces/">Toutes les annonces</a></li><li><a class="hover:text-orange-400" href="/annonces/deposer/">Déposer une annonce</a></li><li><a class="hover:text-orange-400" href="/annonces/mon-compte/">Mes annonces</a></li></ul></div>
+<div><p class="font-bold mb-2">Infos</p><ul class="space-y-1 text-gray-400"><li><a class="hover:text-orange-400" href="/conditions/">Conditions d'utilisation et produits interdits</a></li><li><a class="hover:text-orange-400" href="/confidentialite/">Confidentialité</a></li><li><a class="hover:text-orange-400" href="/">Boutique AutoTechZone</a></li></ul></div>
+</div>
+<p class="text-center text-gray-500 text-xs mt-6">© 2026 AutoTechZone · AutoTechZone n'est pas partie aux ventes entre particuliers.</p>
+</footer>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none"></div>
+<script src="/annonces/annonces.js"></script>
+<script src="/annonces/compte.js"></script>
+</body>
+</html>

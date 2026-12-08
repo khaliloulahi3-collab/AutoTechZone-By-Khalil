@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/images/logo/favicon-32.png"><link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+<title>Déposer une annonce gratuite | AutoTechZone</title>
+<meta name="description" content="Vendez gratuitement au Sénégal : connectez-vous avec Google et publiez votre annonce avec photos en 2 minutes.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Déposer une annonce gratuite | AutoTechZone">
+<meta property="og:description" content="Vendez gratuitement au Sénégal : connectez-vous avec Google et publiez votre annonce avec photos en 2 minutes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autotechzonesn.com/annonces/deposer/">
+<meta property="og:image" content="https://autotechzonesn.com/images/partage.jpg">
+<meta property="og:locale" content="fr_SN">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style>
+
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+<header class="bg-blue-900 text-white sticky top-0 z-30 shadow">
+<div class="container mx-auto px-4 py-3 flex justify-between items-center gap-3">
+<a href="/annonces/" class="flex items-center gap-2"><img src="/images/logo/logo-horizontal-blanc.svg" alt="AutoTechZone" class="h-10 md:h-12 w-auto" width="230" height="50"></a>
+<div class="flex items-center gap-3 sm:gap-4">
+<a href="/annonces/mon-compte/" id="lien-compte" class="flex items-center gap-2 hover:text-orange-400 text-sm font-semibold"><i class="fas fa-user-circle text-xl" aria-hidden="true"></i><span class="hidden sm:inline">Se connecter</span></a>
+<a href="/annonces/deposer/" class="bg-orange-500 hover:bg-orange-600 px-3 py-2 rounded-lg font-semibold text-sm whitespace-nowrap"><i class="fas fa-plus" aria-hidden="true"></i> <span class="hidden sm:inline">Déposer une annonce</span><span class="sm:hidden">Vendre</span></a>
+</div>
+</div>
+<nav class="bg-blue-800 text-sm" aria-label="Navigation"><div class="container mx-auto px-4 py-2 flex flex-wrap gap-x-5 gap-y-1"><a href="/" class="hover:text-orange-400">Boutique AutoTechZone</a><a href="/annonces/" class="hover:text-orange-400 font-semibold text-orange-300">Petites annonces</a><a href="/annonces/deposer/" class="hover:text-orange-400">Vendre</a><a href="/annonces/mon-compte/" class="hover:text-orange-400">Mes annonces</a><a href="/conditions/" class="hover:text-orange-400">Règles</a></div></nav>
+</header>
+<main class="flex-1">
+<section class="container mx-auto px-4 py-6 max-w-3xl">
+<h1 id="titre-page" class="text-2xl md:text-3xl font-bold mb-1">Déposer une annonce</h1>
+<p class="text-gray-600 mb-5">Gratuit. Votre annonce est vérifiée par notre équipe puis reste en ligne 30 jours.</p>
+<div id="bloc-connexion" class="hidden bg-white rounded-xl shadow p-6 text-center">
+<i class="fas fa-user-circle text-5xl text-blue-900" aria-hidden="true"></i>
+<p class="font-bold text-lg mt-3">Connectez-vous pour publier</p>
+<p class="text-gray-600 text-sm mb-4">Un clic avec votre compte Google. Aucun mot de passe à créer.</p>
+<div id="google-btn" class="flex justify-center min-h-[44px]"></div>
+<p class="text-xs text-gray-500 mt-4">En continuant, vous acceptez les <a href="/conditions/" class="underline">conditions d'utilisation</a> et la <a href="/confidentialite/" class="underline">politique de confidentialité</a>.</p>
+</div>
+<form id="form" class="hidden bg-white rounded-xl shadow p-5 md:p-6 space-y-5" novalidate>
+<div>
+<p class="font-semibold">Photos <span class="text-gray-500 font-normal text-sm">(jusqu'à 8, la première est la photo principale)</span></p>
+<div id="photos" class="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-2"></div>
+<label id="zone-photo" class="mt-3 flex flex-col items-center justify-center gap-1 border-2 border-dashed border-blue-300 rounded-xl p-5 cursor-pointer hover:bg-blue-50 text-center">
+<i class="fas fa-camera text-3xl text-blue-900" aria-hidden="true"></i><span class="font-semibold text-blue-900">Ajouter des photos</span><span class="text-xs text-gray-500">Prenez l'article sous plusieurs angles, en pleine lumière</span>
+<input type="file" id="fichiers" accept="image/*" multiple class="sr-only"></label>
+<p id="etat-photos" class="text-sm text-gray-600 mt-2" aria-live="polite"></p>
+</div>
+<label class="block font-semibold">Titre<input id="f-titre" required maxlength="90" placeholder="Ex. : iPhone 12 Pro 128 Go bleu" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<div class="grid sm:grid-cols-2 gap-4">
+<label class="block font-semibold">Catégorie<select id="f-categorie" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"><option value="">Choisir…</option></select></label>
+<label class="block font-semibold">État<select id="f-etat" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"><option value="">Non précisé</option><option value="neuf">Neuf</option><option value="occasion">Occasion</option><option value="reconditionne">Reconditionné</option></select></label>
+</div>
+<div class="grid sm:grid-cols-2 gap-4 items-end">
+<label class="block font-semibold">Prix (FCFA)<input id="f-prix" type="number" min="0" step="1" inputmode="numeric" placeholder="Vide = prix à discuter" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<label class="flex items-center gap-2 pb-2"><input id="f-negociable" type="checkbox" class="w-5 h-5"> <span>Prix à débattre</span></label>
+</div>
+<label class="block font-semibold">Description<textarea id="f-description" required rows="6" maxlength="3000" placeholder="État, caractéristiques, accessoires fournis, raison de la vente…" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></textarea></label>
+<div class="grid sm:grid-cols-2 gap-4">
+<label class="block font-semibold">Ville<select id="f-ville" required class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"><option value="">Choisir…</option></select></label>
+<label class="block font-semibold">Quartier <span class="text-gray-500 font-normal text-sm">(facultatif)</span><input id="f-quartier" maxlength="60" placeholder="Ex. : Yoff, Parcelles…" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+</div>
+<div class="grid sm:grid-cols-2 gap-4 items-end">
+<label class="block font-semibold">Numéro WhatsApp<input id="f-whatsapp" required type="tel" inputmode="tel" placeholder="77 123 45 67" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<label class="flex items-center gap-2 pb-2"><input id="f-livraison" type="checkbox" class="w-5 h-5"> <span>Livraison possible</span></label>
+</div>
+<label class="flex items-start gap-2 text-sm"><input id="f-accord" type="checkbox" class="w-5 h-5 mt-0.5"> <span>Je certifie être le propriétaire de l'article et que mon annonce respecte les <a href="/conditions/" target="_blank" class="text-orange-600 underline">règles de publication</a> (pas de produit interdit, de contrefaçon ni d'arnaque).</span></label>
+<p id="erreur" class="hidden text-red-600 font-semibold" role="alert"></p>
+<div class="flex flex-wrap gap-3">
+<button id="btn-publier" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span>Publier l'annonce</span></button>
+<a href="/annonces/mon-compte/" class="px-4 py-3 rounded-lg font-semibold bg-gray-100 hover:bg-gray-200">Annuler</a>
+</div>
+</form>
+<div id="succes" class="hidden bg-white rounded-xl shadow p-8 text-center">
+<i class="fas fa-check-circle text-5xl text-green-500" aria-hidden="true"></i>
+<p id="succes-titre" class="font-bold text-xl mt-3">Annonce envoyée !</p>
+<p id="succes-texte" class="text-gray-600 mt-1"></p>
+<div class="flex flex-wrap justify-center gap-3 mt-5"><a id="succes-voir" href="#" class="bg-blue-900 text-white px-4 py-2 rounded-lg font-semibold">Voir mon annonce</a><a href="/annonces/deposer/" class="bg-orange-500 text-white px-4 py-2 rounded-lg font-semibold">Publier une autre annonce</a><a href="/annonces/mon-compte/" class="bg-gray-100 px-4 py-2 rounded-lg font-semibold">Mes annonces</a></div>
+</div>
+</section>
+</main>
+<footer class="bg-gray-900 text-white py-8 mt-10">
+<div class="container mx-auto px-4 grid md:grid-cols-3 gap-6 text-sm">
+<div><p class="text-xl font-bold mb-2">AutoTech<span class="text-orange-400">Zone</span></p><p class="text-gray-400">Petites annonces gratuites au Sénégal.<br>Yoff, Dakar · WhatsApp <a class="hover:text-orange-400" href="https://wa.me/221768583333">76 858 33 33</a></p></div>
+<div><p class="font-bold mb-2">Annonces</p><ul class="space-y-1 text-gray-400"><li><a class="hover:text-orange-400" href="/annonces/">Toutes les annonces</a></li><li><a class="hover:text-orange-400" href="/annonces/deposer/">Déposer une annonce</a></li><li><a class="hover:text-orange-400" href="/annonces/mon-compte/">Mes annonces</a></li></ul></div>
+<div><p class="font-bold mb-2">Infos</p><ul class="space-y-1 text-gray-400"><li><a class="hover:text-orange-400" href="/conditions/">Conditions d'utilisation et produits interdits</a></li><li><a class="hover:text-orange-400" href="/confidentialite/">Confidentialité</a></li><li><a class="hover:text-orange-400" href="/">Boutique AutoTechZone</a></li></ul></div>
+</div>
+<p class="text-center text-gray-500 text-xs mt-6">© 2026 AutoTechZone · AutoTechZone n'est pas partie aux ventes entre particuliers.</p>
+</footer>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none"></div>
+<script src="/annonces/annonces.js"></script>
+<script src="/annonces/deposer.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/images/logo/favicon-32.png"><link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
+<title>Petites annonces gratuites au Sénégal | AutoTechZone</title>
+<meta name="description" content="Achetez et vendez gratuitement au Sénégal : téléphones, ordinateurs, voitures, électroménager, meubles… Connexion avec Google, contact direct sur WhatsApp.">
+<link rel="canonical" href="https://autotechzonesn.com/annonces/">
+<meta property="og:title" content="Petites annonces gratuites au Sénégal | AutoTechZone">
+<meta property="og:description" content="Achetez et vendez gratuitement au Sénégal : téléphones, ordinateurs, voitures, électroménager, meubles… Connexion avec Google, contact direct sur WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autotechzonesn.com/annonces/">
+<meta property="og:image" content="https://autotechzonesn.com/images/partage.jpg">
+<meta property="og:locale" content="fr_SN">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>.line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style>
+
+</head>
+<body class="bg-gray-100 text-gray-900 min-h-screen flex flex-col">
+<header class="bg-blue-900 text-white sticky top-0 z-30 shadow">
+<div class="container mx-auto px-4 py-3 flex justify-between items-center gap-3">
+<a href="/annonces/" class="flex items-center gap-2"><img src="/images/logo/logo-horizontal-blanc.svg" alt="AutoTechZone" class="h-10 md:h-12 w-auto" width="230" height="50"></a>
+<div class="flex items-center gap-3 sm:gap-4">
+<a href="/annonces/mon-compte/" id="lien-compte" class="flex items-center gap-2 hover:text-orange-400 text-sm font-semibold"><i class="fas fa-user-circle text-xl" aria-hidden="true"></i><span class="hidden sm:inline">Se connecter</span></a>
+<a href="/annonces/deposer/" class="bg-orange-500 hover:bg-orange-600 px-3 py-2 rounded-lg font-semibold text-sm whitespace-nowrap"><i class="fas fa-plus" aria-hidden="true"></i> <span class="hidden sm:inline">Déposer une annonce</span><span class="sm:hidden">Vendre</span></a>
+</div>
+</div>
+<nav class="bg-blue-800 text-sm" aria-label="Navigation"><div class="container mx-auto px-4 py-2 flex flex-wrap gap-x-5 gap-y-1"><a href="/" class="hover:text-orange-400">Boutique AutoTechZone</a><a href="/annonces/" class="hover:text-orange-400 font-semibold text-orange-300">Petites annonces</a><a href="/annonces/deposer/" class="hover:text-orange-400">Vendre</a><a href="/annonces/mon-compte/" class="hover:text-orange-400">Mes annonces</a><a href="/conditions/" class="hover:text-orange-400">Règles</a></div></nav>
+</header>
+<main class="flex-1">
+<section class="bg-gradient-to-r from-blue-900 to-blue-700 text-white">
+<div class="container mx-auto px-4 py-8 md:py-10">
+<h1 class="text-2xl md:text-4xl font-bold">Petites annonces au Sénégal</h1>
+<p class="text-blue-100 mt-1">Achetez et vendez gratuitement. Contact direct avec le vendeur sur WhatsApp.</p>
+<form id="filtres" class="mt-5 bg-white rounded-xl p-3 grid grid-cols-2 md:grid-cols-12 gap-2 text-gray-900" role="search">
+<label class="col-span-2 md:col-span-4"><span class="sr-only">Rechercher</span><input name="q" type="search" placeholder="Que recherchez-vous ?" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></label>
+<label class="md:col-span-3"><span class="sr-only">Catégorie</span><select name="cat" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white"><option value="">Toutes catégories</option></select></label>
+<label class="md:col-span-2"><span class="sr-only">Ville</span><select name="ville" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-white"><option value="">Tout le Sénégal</option></select></label>
+<button class="col-span-2 md:col-span-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-lg px-4 py-2"><i class="fas fa-search" aria-hidden="true"></i> Rechercher</button>
+<details class="col-span-2 md:col-span-12 text-sm"><summary class="cursor-pointer text-blue-900 font-semibold select-none">Plus de filtres</summary>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+<label>Prix min (FCFA)<input name="min" type="number" min="0" inputmode="numeric" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<label>Prix max (FCFA)<input name="max" type="number" min="0" inputmode="numeric" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></label>
+<label class="col-span-2">Trier par<select name="tri" class="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"><option value="recent">Plus récentes</option><option value="prix_asc">Prix croissant</option><option value="prix_desc">Prix décroissant</option></select></label>
+</div></details>
+</form>
+</div>
+</section>
+<section class="container mx-auto px-4 py-6">
+<div id="cats" class="flex gap-2 overflow-x-auto pb-2 mb-4 text-sm"></div>
+<div class="flex flex-wrap justify-between items-center gap-2 mb-4"><p id="resume" class="text-gray-600" aria-live="polite"></p><a id="lien-vendeur-reset" href="/annonces/" class="hidden text-sm text-orange-600 font-semibold hover:underline">Voir toutes les annonces</a></div>
+<div id="grille" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"></div>
+<div id="vide" class="hidden bg-white rounded-xl shadow p-8 text-center"><i class="fas fa-search text-4xl text-gray-300" aria-hidden="true"></i><p class="mt-3 font-semibold">Aucune annonce ne correspond.</p><p class="text-gray-500 text-sm">Essayez d'autres mots ou une autre ville. Vous vendez ce produit ? <a href="/annonces/deposer/" class="text-orange-600 font-semibold hover:underline">Publiez-le gratuitement</a>.</p></div>
+<nav id="pagination" class="flex justify-center gap-2 mt-8" aria-label="Pages"></nav>
+</section>
+<section class="container mx-auto px-4">
+<div class="bg-white rounded-xl shadow p-6 grid md:grid-cols-3 gap-6 text-sm">
+<div class="flex gap-3"><i class="fab fa-google text-2xl text-blue-900" aria-hidden="true"></i><div><p class="font-bold">Inscription gratuite</p><p class="text-gray-600">Connectez-vous avec votre compte Google, sans mot de passe à retenir.</p></div></div>
+<div class="flex gap-3"><i class="fas fa-camera text-2xl text-orange-500" aria-hidden="true"></i><div><p class="font-bold">Publiez en 2 minutes</p><p class="text-gray-600">Photos, prix, ville : votre annonce est vérifiée puis mise en ligne pour 30 jours.</p></div></div>
+<div class="flex gap-3"><i class="fab fa-whatsapp text-2xl text-green-600" aria-hidden="true"></i><div><p class="font-bold">Contact direct</p><p class="text-gray-600">Les acheteurs vous écrivent sur WhatsApp. Aucune commission sur la vente.</p></div></div>
+</div>
+</section>
+</main>
+<footer class="bg-gray-900 text-white py-8 mt-10">
+<div class="container mx-auto px-4 grid md:grid-cols-3 gap-6 text-sm">
+<div><p class="text-xl font-bold mb-2">AutoTech<span class="text-orange-400">Zone</span></p><p class="text-gray-400">Petites annonces gratuites au Sénégal.<br>Yoff, Dakar · WhatsApp <a class="hover:text-orange-400" href="https://wa.me/221768583333">76 858 33 33</a></p></div>
+<div><p class="font-bold mb-2">Annonces</p><ul class="space-y-1 text-gray-400"><li><a class="hover:text-orange-400" href="/annonces/">Toutes les annonces</a></li><li><a class="hover:text-orange-400" href="/annonces/deposer/">Déposer une annonce</a></li><li><a class="hover:text-orange-400" href="/annonces/mon-compte/">Mes annonces</a></li></ul></div>
+<div><p class="font-bold mb-2">Infos</p><ul class="space-y-1 text-gray-400"><li><a class="hover:text-orange-400" href="/conditions/">Conditions d'utilisation et produits interdits</a></li><li><a class="hover:text-orange-400" href="/confidentialite/">Confidentialité</a></li><li><a class="hover:text-orange-400" href="/">Boutique AutoTechZone</a></li></ul></div>
+</div>
+<p class="text-center text-gray-500 text-xs mt-6">© 2026 AutoTechZone · AutoTechZone n'est pas partie aux ventes entre particuliers.</p>
+</footer>
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-lg shadow-lg z-50 opacity-0 pointer-events-none"></div>
+<script src="/annonces/annonces.js"></script>
+<script src="/annonces/liste.js"></script>
+</body>
+</html>

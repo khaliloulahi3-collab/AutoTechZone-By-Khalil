@@ -54,6 +54,8 @@
     function onglet(nom) {
         $('#ecran-produits').classList.toggle('hidden', nom !== 'produits');
         $('#ecran-admin').classList.toggle('hidden', nom !== 'photos');
+        $('#ecran-annonces').classList.toggle('hidden', nom !== 'annonces');
+        if (nom === 'annonces') window.dispatchEvent(new Event('atz-onglet-annonces'));
         document.querySelectorAll('.onglet').forEach(b => {
             const actif = b.dataset.onglet === nom;
             b.className = 'onglet px-4 py-2 rounded-lg font-semibold ' + (actif ? 'bg-blue-900 text-white' : 'bg-white text-blue-900 hover:bg-blue-50');
